@@ -1,0 +1,26 @@
+# Build & simulation artifacts
+*.vvp
+*.vcd
+*.fst
+*.out
+*.obj_dir/
+obj_dir/
+
+# Temporary / editor files
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+.vscode/
+
+# OS / downloaded archives
+*.tgz
+*.tar.gz
+*.zip
+
+# Keep useful sample logs and synthesis reports tracked
+!simulation/logs/.gitkeep
+!simulation/waveforms/.gitkeep
+!synthesis/reports/*.txt
+!synthesis/netlist/*.v

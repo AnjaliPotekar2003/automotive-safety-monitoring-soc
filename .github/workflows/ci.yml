@@ -1,0 +1,65 @@
+name: RTL CI (Simulation, Lint & Synthesis)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  rtl-flow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install open-source EDA tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog verilator yosys
+
+      - name: Tool versions
+        run: |
+          iverilog -V | head -n 3
+          verilator --version
+          yosys -V
+
+      - name: Run simulation regression
+        run: |
+          mkdir -p simulation/logs simulation/waveforms
+          set -e
+          iverilog -g2012 -o simulation/tb_apb_slave.vvp rtl/apb_slave.v verification/tb_apb_slave.sv
+          vvp simulation/tb_apb_slave.vvp | tee simulation/logs/tb_apb_slave.log
+          iverilog -g2012 -o simulation/tb_safety_monitor.vvp rtl/safety_monitor.v verification/tb_safety_monitor.sv
+          vvp simulation/tb_safety_monitor.vvp | tee simulation/logs/tb_safety_monitor.log
+          iverilog -g2012 -o simulation/tb_watchdog.vvp rtl/watchdog_timer.v verification/tb_watchdog.sv
+          vvp simulation/tb_watchdog.vvp | tee simulation/logs/tb_watchdog.log
+          iverilog -g2012 -o simulation/tb_interrupt_controller.vvp rtl/interrupt_controller.v verification/tb_interrupt_controller.sv
+          vvp simulation/tb_interrupt_controller.vvp | tee simulation/logs/tb_interrupt_controller.log
+          iverilog -g2012 -o simulation/tb_pwm.vvp rtl/pwm_controller.v verification/tb_pwm.sv
+          vvp simulation/tb_pwm.vvp | tee simulation/logs/tb_pwm.log
+          iverilog -g2012 -o simulation/tb_automotive_soc.vvp rtl/*.v verification/tb_automotive_soc.sv
+          vvp simulation/tb_automotive_soc.vvp | tee simulation/logs/tb_automotive_soc.log
+
+      - name: Run Verilator lint
+        run: |
+          mkdir -p synthesis/reports
+          verilator --lint-only -Wall --top-module automotive_soc_top rtl/*.v 2>&1 | tee synthesis/reports/verilator_lint.txt
+
+      - name: Run Yosys synthesis
+        run: |
+          mkdir -p synthesis/netlist synthesis/reports
+          yosys -l synthesis/reports/yosys_log.txt -s scripts/synth.ys
+          cat synthesis/reports/synthesis_statistics.txt
+
+      - name: Upload simulation and synthesis artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtl-reports
+          path: |
+            simulation/logs/
+            simulation/waveforms/
+            synthesis/reports/
+            synthesis/netlist/

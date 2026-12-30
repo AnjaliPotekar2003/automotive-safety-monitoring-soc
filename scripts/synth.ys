@@ -1,0 +1,22 @@
+# Yosys Synthesis Script - Automotive Safety Monitoring SoC
+# Technology-independent synthesis targeting automotive_soc_top
+
+read_verilog -sv rtl/apb_slave.v
+read_verilog -sv rtl/sensor_interface.v
+read_verilog -sv rtl/register_bank.v
+read_verilog -sv rtl/safety_monitor.v
+read_verilog -sv rtl/watchdog_timer.v
+read_verilog -sv rtl/interrupt_controller.v
+read_verilog -sv rtl/pwm_controller.v
+read_verilog -sv rtl/spi_controller.v
+read_verilog -sv rtl/automotive_soc_top.v
+
+hierarchy -check -top automotive_soc_top
+proc
+opt
+check
+synth -top automotive_soc_top
+opt_clean -purge
+
+tee -o synthesis/reports/synthesis_statistics.txt stat
+write_verilog -noattr synthesis/netlist/automotive_soc_netlist.v
