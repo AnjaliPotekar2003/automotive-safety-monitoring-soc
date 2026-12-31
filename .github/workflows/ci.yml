@@ -26,9 +26,10 @@ jobs:
           yosys -V
 
       - name: Run simulation regression
+        shell: bash
         run: |
+          set -eo pipefail
           mkdir -p simulation/logs simulation/waveforms
-          set -e
           iverilog -g2012 -o simulation/tb_apb_slave.vvp rtl/apb_slave.v verification/tb_apb_slave.sv
           vvp simulation/tb_apb_slave.vvp | tee simulation/logs/tb_apb_slave.log
           iverilog -g2012 -o simulation/tb_safety_monitor.vvp rtl/safety_monitor.v verification/tb_safety_monitor.sv
@@ -43,7 +44,9 @@ jobs:
           vvp simulation/tb_automotive_soc.vvp | tee simulation/logs/tb_automotive_soc.log
 
       - name: Run Verilator lint
+        shell: bash
         run: |
+          set -eo pipefail
           mkdir -p synthesis/reports
           verilator --lint-only -Wall --top-module automotive_soc_top rtl/*.v 2>&1 | tee synthesis/reports/verilator_lint.txt
 

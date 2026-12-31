@@ -256,6 +256,8 @@ module tb_automotive_soc;
 
         apb_write(REG_BATT_THRESH, 32'd115, err);
         apb_write(REG_SPEED_THRESH, 32'd110, err);
+        // Clear any startup latch caused by batt_sync resetting to 0 (< 110) before 2-FF sync settles
+        apb_write(REG_INT_STATUS, 32'h0000_007F, err);
         apb_write(REG_INT_ENABLE, 32'h0000_007F, err); // Enable all 7 interrupts
         check_cond("S09: APB write INT_ENABLE=0x7F", !err);
 

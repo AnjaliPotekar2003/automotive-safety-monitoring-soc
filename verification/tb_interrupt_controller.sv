@@ -4,6 +4,7 @@
 // Description: Self-checking SystemVerilog testbench for interrupt_controller.
 //              Verifies reset, rising-edge latching, enable masking, W1C
 //              clearing, and simultaneous set-over-clear priority.
+//              Drives stimulus on negedge clk to avoid delta-cycle races.
 //==============================================================================
 
 `timescale 1ns/1ps
@@ -61,10 +62,13 @@ module tb_interrupt_controller;
         #1;
         check_cond("Reset clears status and irq_out", (int_status == '0) && (irq_out == 1'b0));
 
+        // Drive inputs on negedge clk for clean setup time
+        @(negedge clk);
         rst_n = 1'b1;
         @(posedge clk);
 
         // Trigger source 0 while masked
+        @(negedge clk);
         irq_sources = 7'b000_0001;
         @(posedge clk); #1;
         check_cond("Rising edge latches status bit 0", int_status === 7'b000_0001);
@@ -76,37 +80,43 @@ module tb_interrupt_controller;
         check_cond("Enabling latched bit asserts irq_out", irq_out === 1'b1);
 
         // Clear bit 0 via W1C while source stays high (should stay cleared until new rising edge)
+        @(negedge clk);
         int_clear = 7'b000_0001;
         @(posedge clk); #1;
-        int_clear = 7'b000_0000;
         check_cond("W1C clears status bit 0 and deasserts irq_out",
             (int_status === 7'b000_0000) && (irq_out === 1'b0));
+        @(negedge clk);
+        int_clear = 7'b000_0000;
 
         // Multiple sources + simultaneous clear/new-edge priority
         irq_sources = 7'b000_0000;
         int_enable  = 7'b100_0100;
         @(posedge clk);
 
+        @(negedge clk);
         irq_sources = 7'b100_0100; // Rising edges on bits 6 and 2
         int_clear   = 7'b100_0000; // Simultaneous clear on bit 6
         @(posedge clk); #1;
-        int_clear   = 7'b000_0000;
         check_cond("New rising edge wins over simultaneous W1C",
             (int_status === 7'b100_0100) && (irq_out === 1'b1));
+        @(negedge clk);
+        int_clear   = 7'b000_0000;
 
         // Clear only bit 2 -> bit 6 keeps irq_out high
         int_clear = 7'b000_0100;
         @(posedge clk); #1;
-        int_clear = 7'b000_0000;
         check_cond("Partial W1C leaves bit 6 pending and irq_out high",
             (int_status === 7'b100_0000) && (irq_out === 1'b1));
+        @(negedge clk);
+        int_clear = 7'b000_0000;
 
         // Clear bit 6
         int_clear = 7'b100_0000;
         @(posedge clk); #1;
-        int_clear = 7'b000_0000;
         check_cond("Clearing last active bit deasserts irq_out",
             (int_status === 7'b000_0000) && (irq_out === 1'b0));
+        @(negedge clk);
+        int_clear = 7'b000_0000;
 
         $display("=============================================");
         $display("tb_interrupt_controller SUMMARY: PASS=%0d FAIL=%0d", pass_count, fail_count);

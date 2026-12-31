@@ -4,6 +4,7 @@
 // Description: Self-checking SystemVerilog testbench for pwm_controller.
 //              Measures high-cycle counts over full 256-step periods for
 //              0%, 25%, 50%, and ~75% duty cycles, and verifies disable state.
+//              Drives stimulus on negedge clk to avoid delta-cycle races.
 //==============================================================================
 
 `timescale 1ns/1ps
@@ -46,10 +47,12 @@ module tb_pwm;
     endtask
 
     task automatic measure_duty(input logic [7:0] duty, output int high_cycles);
-        // Disable cleanly so shadow register latches immediately and phase resets
+        // Disable cleanly on negedge so shadow register latches on next posedge
+        @(negedge clk);
         pwm_en     = 1'b0;
         duty_cycle = duty;
         @(posedge clk);
+        @(negedge clk);
         pwm_en     = 1'b1;
 
         high_cycles = 0;
@@ -74,6 +77,7 @@ module tb_pwm;
         #1;
         check_cond("Reset drives pwm_out low", pwm_out === 1'b0);
 
+        @(negedge clk);
         rst_n = 1'b1;
 
         measure_duty(8'd0, highs);
@@ -89,6 +93,7 @@ module tb_pwm;
         check_cond($sformatf("Duty 192/256 (75%%) gives 192 high cycles (got %0d)", highs), highs == 192);
 
         // Verify disable forces output low
+        @(negedge clk);
         pwm_en = 1'b0;
         @(posedge clk); #1;
         check_cond("Disabling PWM forces output low", pwm_out === 1'b0);
