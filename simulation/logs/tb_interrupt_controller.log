@@ -1,0 +1,13 @@
+VCD info: dumpfile simulation/waveforms/tb_interrupt_controller.vcd opened for output.
+[PASS] Reset clears status and irq_out
+[PASS] Rising edge latches status bit 0
+[PASS] Masked interrupt keeps irq_out low
+[PASS] Enabling latched bit asserts irq_out
+[PASS] W1C clears status bit 0 and deasserts irq_out
+[PASS] New rising edge wins over simultaneous W1C
+[PASS] Partial W1C leaves bit 6 pending and irq_out high
+[PASS] Clearing last active bit deasserts irq_out
+=============================================
+tb_interrupt_controller SUMMARY: PASS=8 FAIL=0
+=============================================
+verification/tb_interrupt_controller.sv:125: $finish called at 90000 (1ps)

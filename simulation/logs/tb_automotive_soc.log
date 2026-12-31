@@ -1,0 +1,32 @@
+VCD info: dumpfile simulation/waveforms/tb_automotive_soc.vcd opened for output.
+[PASS] S01: Reset clears warnings, irq, wdt_reset, pwm, spi_cs_n
+[PASS] S10: APB read CONTROL reset value == 0x1F
+[PASS] S01: Default TEMP_THRESHOLD == 105
+[PASS] S01: Default BATT_THRESHOLD == 110
+[PASS] S01: Default SPEED_THRESHOLD == 120
+[PASS] S02: Normal engine temperature sampled (85 C)
+[PASS] S04: Normal battery voltage sampled (12.6 V)
+[PASS] S06: Normal vehicle speed sampled (65 km/h)
+[PASS] S02/04/06: Normal operation STATUS == 0
+[PASS] S09: APB write TEMP_THRESHOLD=100
+[PASS] S09/10: APB readback TEMP_THRESHOLD=100
+[PASS] S09: APB write INT_ENABLE=0x7F
+[PASS] S11: Out-of-range write 0x44 asserts PSLVERR
+[PASS] S11: Unaligned read 0x11 asserts PSLVERR & returns 0
+[PASS] S03: Overtemperature detected (warning_out[0]=1, STATUS[0]=1)
+[PASS] S14: Interrupt asserted on overtemperature
+[PASS] S14: INT_STATUS[0] latched
+[PASS] S15: W1C clears overtemp interrupt & deasserts irq_out
+[PASS] S05: Low battery detected (warning_out[1]=1, STATUS[1]=1, irq=1)
+[PASS] S07: Overspeed detected (warning_out[2]=1, STATUS[2]=1, irq=1)
+[PASS] S08: Sensor fault detected (STATUS[4]=1, irq=1)
+[PASS] S12: Watchdog refresh prevents timeout
+[PASS] S13: Watchdog timeout sets STATUS[6], irq_out, and wdt_reset_out pulse
+[PASS] S16: PWM 50% duty cycle gives ~128/256 high cycles (got 128)
+[PASS] S17: SPI transfer completed (spi_done=1)
+[PASS] S17: SPI slave received MOSI byte 0xA3 (got 0xa3)
+[PASS] S17: SPI master received MISO byte 0x5C (got 0x5c)
+=============================================
+tb_automotive_soc SUMMARY: PASS=27 FAIL=0
+=============================================
+verification/tb_automotive_soc.sv:393: $finish called at 4880000 (1ps)

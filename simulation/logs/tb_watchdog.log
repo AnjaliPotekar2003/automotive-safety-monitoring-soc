@@ -1,0 +1,11 @@
+VCD info: dumpfile simulation/waveforms/tb_watchdog.vcd opened for output.
+[PASS] Reset clears timeout, reset_out, and counter
+[PASS] Enabling watchdog loads initial count
+[PASS] Watchdog refresh reloads counter and prevents timeout
+[PASS] Watchdog timeout latched after expiration
+[PASS] Watchdog emitted single-cycle reset pulse
+[PASS] Refresh clears sticky timeout flag
+=============================================
+tb_watchdog SUMMARY: PASS=6 FAIL=0
+=============================================
+verification/tb_watchdog.sv:109: $finish called at 270000 (1ps)

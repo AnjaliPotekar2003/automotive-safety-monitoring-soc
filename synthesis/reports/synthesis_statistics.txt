@@ -1,0 +1,231 @@
+
+16. Printing statistics.
+
+=== $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller ===
+
+   Number of wires:                135
+   Number of wire bits:            184
+   Number of public wires:           9
+   Number of public wire bits:      44
+   Number of ports:                  6
+   Number of port bits:             20
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                165
+     $_ANDNOT_                      54
+     $_AND_                          3
+     $_DFFE_PN0P_                   16
+     $_DFF_PN0_                      9
+     $_NAND_                        11
+     $_NOR_                          1
+     $_NOT_                          1
+     $_ORNOT_                       17
+     $_OR_                          24
+     $_XNOR_                        15
+     $_XOR_                         14
+
+=== $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller ===
+
+   Number of wires:                189
+   Number of wire bits:            245
+   Number of public wires:          18
+   Number of public wire bits:      63
+   Number of ports:                 13
+   Number of port bits:             34
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                224
+     $_ANDNOT_                      64
+     $_AND_                         13
+     $_DFFE_PN0P_                   41
+     $_DFFE_PN1P_                    1
+     $_MUX_                          7
+     $_NAND_                        10
+     $_NOR_                         14
+     $_NOT_                          3
+     $_ORNOT_                       13
+     $_OR_                          40
+     $_XNOR_                        12
+     $_XOR_                          6
+
+=== $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave ===
+
+   Number of wires:                 47
+   Number of wire bits:            187
+   Number of public wires:          17
+   Number of public wire bits:     157
+   Number of ports:                 15
+   Number of port bits:            153
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 70
+     $_ANDNOT_                      47
+     $_AND_                          3
+     $_DFF_PN0_                      2
+     $_NAND_                         4
+     $_NOR_                          4
+     $_ORNOT_                        4
+     $_OR_                           6
+
+=== $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface ===
+
+   Number of wires:                 14
+   Number of wire bits:             83
+   Number of public wires:          14
+   Number of public wire bits:      83
+   Number of ports:                 10
+   Number of port bits:             56
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 54
+     $_DFF_PN0_                     54
+
+=== $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank ===
+
+   Number of wires:                404
+   Number of wire bits:            592
+   Number of public wires:          35
+   Number of public wire bits:     223
+   Number of ports:                 35
+   Number of port bits:            223
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                497
+     $_ANDNOT_                     205
+     $_AND_                          1
+     $_DFFE_PN0N_                    8
+     $_DFFE_PN0P_                   59
+     $_DFFE_PN1N_                    1
+     $_DFFE_PN1P_                   19
+     $_NAND_                         8
+     $_NOT_                          1
+     $_ORNOT_                       42
+     $_OR_                         153
+
+=== $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111 ===
+
+   Number of wires:                 35
+   Number of wire bits:             71
+   Number of public wires:           8
+   Number of public wire bits:      38
+   Number of ports:                  7
+   Number of port bits:             31
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 48
+     $_ANDNOT_                      14
+     $_AND_                          7
+     $_DFF_PN0_                     14
+     $_OR_                          13
+
+=== $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000 ===
+
+   Number of wires:                126
+   Number of wire bits:            171
+   Number of public wires:           9
+   Number of public wire bits:      39
+   Number of ports:                  8
+   Number of port bits:             38
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                151
+     $_ANDNOT_                      26
+     $_AND_                          5
+     $_DFFE_PN0P_                    1
+     $_DFF_PN0_                     18
+     $_MUX_                         64
+     $_NAND_                         1
+     $_NOR_                          8
+     $_NOT_                          5
+     $_ORNOT_                        5
+     $_OR_                           3
+     $_XNOR_                         1
+     $_XOR_                         14
+
+=== automotive_soc_top ===
+
+   Number of wires:                 61
+   Number of wire bits:            353
+   Number of public wires:          61
+   Number of public wire bits:     353
+   Number of ports:                 22
+   Number of port bits:            116
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  8
+     $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller      1
+     $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller      1
+     $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave      1
+     $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface      1
+     $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank      1
+     $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111      1
+     $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000      1
+     safety_monitor                  1
+
+=== safety_monitor ===
+
+   Number of wires:                135
+   Number of wire bits:            183
+   Number of public wires:          22
+   Number of public wire bits:      70
+   Number of ports:                 18
+   Number of port bits:             64
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                125
+     $_ANDNOT_                      57
+     $_AND_                          3
+     $_DFF_PN0_                      6
+     $_NAND_                         1
+     $_ORNOT_                       23
+     $_OR_                          12
+     $_XNOR_                         7
+     $_XOR_                         16
+
+=== design hierarchy ===
+
+   automotive_soc_top                1
+     $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller      1
+     $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller      1
+     $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave      1
+     $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface      1
+     $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank      1
+     $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111      1
+     $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000      1
+     safety_monitor                  1
+
+   Number of wires:               1146
+   Number of wire bits:           2069
+   Number of public wires:         193
+   Number of public wire bits:    1070
+   Number of ports:                134
+   Number of port bits:            735
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1334
+     $_ANDNOT_                     467
+     $_AND_                         35
+     $_DFFE_PN0N_                    8
+     $_DFFE_PN0P_                  117
+     $_DFFE_PN1N_                    1
+     $_DFFE_PN1P_                   20
+     $_DFF_PN0_                    103
+     $_MUX_                         71
+     $_NAND_                        35
+     $_NOR_                         27
+     $_NOT_                         10
+     $_ORNOT_                      104
+     $_OR_                         251
+     $_XNOR_                        35
+     $_XOR_                         50
+

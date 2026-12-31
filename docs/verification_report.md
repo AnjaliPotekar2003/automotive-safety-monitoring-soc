@@ -2,76 +2,62 @@
 
 ## 1. Verification Status Summary
 
-| Stage | Tool | Status | Notes |
-|---|---|---|---|
-| Structural & Port Audit | Python static parser | **PASS** | 9/9 RTL modules parsed; 100% port & parameter match across `automotive_soc_top` and all 6 testbenches; balanced `module`/`endmodule`, `begin`/`end`, `case`/`endcase`. |
-| RTL Simulation | Icarus Verilog (`iverilog -g2012` / `vvp`) | **BLOCKED** | Binary installed in `C:\tools\oss-cad-suite\bin\`, blocked by Windows Application Control policy (`NotSigned`). |
-| Waveform Viewing | GTKWave | **BLOCKED** | Same Windows Application Control policy block. |
-| RTL Linting | Verilator | **BLOCKED** | Same Windows Application Control policy block. |
+All **6 self-checking SystemVerilog testbenches** (**75 assertions total**), **Verilator 5.032 `-Wall` lint**, and **Yosys 0.52 synthesis** executed and **PASSED** on Ubuntu CI (GitHub Actions run [`52981722219`](https://github.com/AnjaliPotekar2003/automotive-safety-monitoring-soc/actions/runs/52981722219), commit `9c14c16`, `set -eo pipefail` enabled).
 
-> **Integrity Note:** No simulation testbench is marked `PASS` because `iverilog`/`vvp` execution is currently blocked on this host. Full execution scripts (`scripts/run_simulation.bat`) and an automated Ubuntu CI workflow (`.github/workflows/ci.yml`) are ready to execute all testbenches verbatim.
+| Stage | Tool & Version | Environment | Status | Details |
+|---|---|---|---|---|
+| Structural & Port Audit | Python 3.11.9 | Local Windows | **PASS** | 9/9 RTL files, 6/6 testbenches, 100% port/param match |
+| RTL Simulation (6 TBs) | Icarus Verilog `12.0` (`-g2012`) | Ubuntu CI | **PASS** | **75 / 75 checks PASS, 0 FAIL** |
+| RTL Linting | Verilator `5.032` (`--lint-only -Wall`) | Ubuntu CI | **PASS** | **0 warnings, 0 errors** |
+| Logic Synthesis | Yosys `0.52` | Ubuntu CI | **PASS** | 1,334 cells (249 FFs, 1,085 comb), 0 problems |
+| Waveform Inspection | GTKWave | Local Windows | **BLOCKED** | VCD waveforms generated in CI; local GTKWave binary blocked by Windows Application Control (`NotSigned`) |
 
-## 2. Testbench Inventory
+> Local Windows execution of OSS CAD Suite remains blocked by Windows Application Control (`NotSigned`); all verified logs, lint reports, synthesis statistics, and netlists in this repo come directly from the real Ubuntu CI run `52981722219`.
 
-| Testbench | DUT | Target Coverage | Execution Status |
-|---|---|---|---|
-| `verification/tb_apb_slave.sv` | `apb_slave` | Reset, APB3 write/read, `PREADY`, max valid addr `0x3C`, unaligned/out-of-range `PSLVERR`, back-to-back transfers | **NOT RUN (BLOCKED)** |
-| `verification/tb_safety_monitor.sv` | `safety_monitor` | Reset, normal state, boundary equality, overtemp, low battery, overspeed, sensor faults, global/channel disable | **NOT RUN (BLOCKED)** |
-| `verification/tb_watchdog.sv` | `watchdog_timer` | Reset, initial load, refresh reload preventing timeout, single-cycle timeout reset pulse, sticky timeout clear on refresh | **NOT RUN (BLOCKED)** |
-| `verification/tb_interrupt_controller.sv` | `interrupt_controller` | Reset, rising-edge latching, enable masking, W1C clearing, set-over-clear priority, partial clearing | **NOT RUN (BLOCKED)** |
-| `verification/tb_pwm.sv` | `pwm_controller` | Reset, 0/256, 64/256 (25%), 128/256 (50%), 192/256 (75%) duty cycle counts, disable state | **NOT RUN (BLOCKED)** |
-| `verification/tb_automotive_soc.sv` | `automotive_soc_top` | All 17 integrated full-chip scenarios including behavioral SPI Mode-0 slave model | **NOT RUN (BLOCKED)** |
+## 2. Testbench Regression Results (`simulation/logs/`)
 
-## 3. Scenario Coverage Matrix (`tb_automotive_soc.sv`)
+| Testbench | DUT | Checks | Pass | Fail | Status | Log File |
+|---|---|---|---|---|---|---|
+| `tb_apb_slave.sv` | `apb_slave` | 19 | 19 | 0 | **PASS** | `simulation/logs/tb_apb_slave.log` |
+| `tb_safety_monitor.sv` | `safety_monitor` | 9 | 9 | 0 | **PASS** | `simulation/logs/tb_safety_monitor.log` |
+| `tb_watchdog.sv` | `watchdog_timer` | 6 | 6 | 0 | **PASS** | `simulation/logs/tb_watchdog.log` |
+| `tb_interrupt_controller.sv` | `interrupt_controller` | 8 | 8 | 0 | **PASS** | `simulation/logs/tb_interrupt_controller.log` |
+| `tb_pwm.sv` | `pwm_controller` | 6 | 6 | 0 | **PASS** | `simulation/logs/tb_pwm.log` |
+| `tb_automotive_soc.sv` | `automotive_soc_top` | 27 | 27 | 0 | **PASS** | `simulation/logs/tb_automotive_soc.log` |
+| **Total** | | **75** | **75** | **0** | **PASS** | |
+
+## 3. Integrated Scenario Coverage (`tb_automotive_soc.sv`)
 
 | # | Scenario | Status |
 |---|---|---|
-| 1 | Reset functionality & default thresholds | NOT RUN (BLOCKED) |
-| 2 | Normal engine temperature operation | NOT RUN (BLOCKED) |
-| 3 | Overtemperature detection | NOT RUN (BLOCKED) |
-| 4 | Normal battery voltage operation | NOT RUN (BLOCKED) |
-| 5 | Low-battery detection | NOT RUN (BLOCKED) |
-| 6 | Normal vehicle speed operation | NOT RUN (BLOCKED) |
-| 7 | Overspeed detection | NOT RUN (BLOCKED) |
-| 8 | Sensor fault detection | NOT RUN (BLOCKED) |
-| 9 | APB write transaction | NOT RUN (BLOCKED) |
-| 10 | APB read transaction | NOT RUN (BLOCKED) |
-| 11 | Invalid / unaligned register address (`PSLVERR`) | NOT RUN (BLOCKED) |
-| 12 | Watchdog refresh (`0x0000_00A5`) | NOT RUN (BLOCKED) |
-| 13 | Watchdog timeout & reset pulse | NOT RUN (BLOCKED) |
-| 14 | Interrupt generation | NOT RUN (BLOCKED) |
-| 15 | Interrupt clearing (W1C) | NOT RUN (BLOCKED) |
-| 16 | PWM duty-cycle operation (50%) | NOT RUN (BLOCKED) |
-| 17 | Full-duplex SPI master transfer (`0xA3` / `0x5C`) | NOT RUN (BLOCKED) |
+| 1 | Reset functionality & default thresholds (`105`, `110`, `120`) | **PASS** |
+| 2 | Normal engine temperature sampling (`85 °C`) | **PASS** |
+| 3 | Overtemperature detection (`118 °C > 100 °C`) | **PASS** |
+| 4 | Normal battery voltage sampling (`12.6 V`) | **PASS** |
+| 5 | Low-battery detection (`10.2 V < 11.5 V`) | **PASS** |
+| 6 | Normal vehicle speed sampling (`65 km/h`) | **PASS** |
+| 7 | Overspeed detection (`145 km/h > 110 km/h`) | **PASS** |
+| 8 | Sensor fault detection (`sensor_fault_in[1]`) | **PASS** |
+| 9 | APB3 write transactions & readback | **PASS** |
+| 10 | APB3 read transactions | **PASS** |
+| 11 | Invalid / unaligned register address (`PSLVERR=1`, `PRDATA=0`) | **PASS** |
+| 12 | Watchdog refresh (`0x0000_00A5`) prevents timeout | **PASS** |
+| 13 | Watchdog timeout sets `STATUS[6]`, `irq_out`, and single-cycle `wdt_reset_out` | **PASS** |
+| 14 | Interrupt generation (`irq_out` + `INT_STATUS` latch) | **PASS** |
+| 15 | Interrupt clearing (W1C) | **PASS** |
+| 16 | PWM 50% duty-cycle operation (128 / 256 high cycles) | **PASS** |
+| 17 | Full-duplex SPI Mode-0 transfer (MOSI `0xA3`, MISO `0x5C`, `spi_done=1`) | **PASS** |
 
-## 4. Python Static Structural Audit Results (Executed)
+## 4. Bugs Caught & Fixed During First CI Run
 
-Actually executed via Python 3.11.9 on 2026-12-30:
+Inspecting the real VCD waveforms from the initial CI run (`52803379164`) uncovered two classic verification issues — zero RTL logic errors:
 
-- `apb_slave.v` (15 ports, 3 params) — OK
-- `sensor_interface.v` (10 ports, 2 params) — OK
-- `register_bank.v` (35 ports, 7 params) — OK
-- `safety_monitor.v` (18 ports, 0 params) — OK
-- `watchdog_timer.v` (8 ports, 1 param) — OK
-- `interrupt_controller.v` (7 ports, 1 param) — OK
-- `pwm_controller.v` (6 ports, 2 params) — OK
-- `spi_controller.v` (13 ports, 2 params) — OK
-- `automotive_soc_top.v` (22 ports, 10 params) — OK
-- All 8 submodule instantiations in `automotive_soc_top.v` matched 100% of ports & parameters.
-- All 6 testbench DUT instantiations matched 100% of ports & parameters.
+1. **Testbench `posedge clk` Delta-Cycle Races** (`tb_watchdog.sv`, `tb_interrupt_controller.sv`, `tb_pwm.sv`): Driving inputs immediately after `@(posedge clk)` caused delta-cycle races with the DUT's `always @(posedge clk)`. Fixed by driving stimulus on `@(negedge clk)` for clean half-cycle setup time.
+2. **2-FF Synchronizer Startup Under-Voltage Latch** (`tb_automotive_soc.sv` Scenario 15): Because `sensor_interface` deterministically resets `batt_sync` to `0` (`< 110` default threshold), a legitimate `low_batt_warn` latched into `INT_STATUS[1]` during the 2-cycle synchronizer fill right after reset release. Fixed by matching real ECU firmware startup sequence: wait for initial sensor synchronization, clear startup `INT_STATUS` (`0x7F`), then enable `INT_ENABLE`.
+3. **CI Pipeline Exit-Code Masking** (`.github/workflows/ci.yml`): Added `shell: bash` and `set -eo pipefail` so piped `| tee` commands never mask a failing `vvp` or `verilator` exit code.
 
-## 5. Pre-Simulation Code Review Fix Applied
+## 5. Verilator Lint Report (`synthesis/reports/verilator_lint.txt`)
 
-During manual timing review, the watchdog timeout wait window in `verification/tb_automotive_soc.sv` Scenario 13 was tightened from 30 cycles to 20 cycles so that strictly one reload period is sampled (preventing a false count of `wdt_pulses == 2` on the `20`-cycle reload period).
-
-## 6. How to Execute Regression (WSL2 / Linux / Unlocked Host)
-
-```bash
-# Windows (when OSS CAD Suite execution is permitted):
-scripts\run_simulation.bat
-
-# Linux / WSL2:
-mkdir -p simulation/logs simulation/waveforms
-iverilog -g2012 -o simulation/tb_automotive_soc.vvp rtl/*.v verification/tb_automotive_soc.sv
-vvp simulation/tb_automotive_soc.vvp | tee simulation/logs/tb_automotive_soc.log
-```
+- Tool: `Verilator 5.032 2025-01-01 rev (Debian 5.032-1)`
+- Command: `verilator --lint-only -Wall --top-module automotive_soc_top rtl/*.v`
+- Result: **0 warnings, 0 errors** (walltime `0.014 s`).

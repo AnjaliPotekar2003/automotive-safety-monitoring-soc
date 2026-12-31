@@ -1,68 +1,52 @@
 # PROJECT COMPLETION REPORT
 
 **Project:** Automotive Safety Monitoring System-on-Chip (SoC) using Verilog HDL  
-**Date:** 2026-12-30  
-**Location:** `C:\Users\Anjali\OneDrive\Desktop\Projects\Automotive-Safety-SoC`
+**Date:** 2026-12-31  
+**GitHub Repository:** https://github.com/AnjaliPotekar2003/automotive-safety-monitoring-soc  
+**Verified CI Run:** [`52981722219`](https://github.com/AnjaliPotekar2003/automotive-safety-monitoring-soc/actions/runs/52981722219) (commit `9c14c16`, `success`)
 
 ## 1. Completed RTL Modules (`rtl/`)
 
-| Module | File | Status |
-|---|---|---|
-| `apb_slave` | `rtl/apb_slave.v` | Complete (synthesizable Verilog-2001, static audit PASS) |
-| `sensor_interface` | `rtl/sensor_interface.v` | Complete (2-stage synchronizer, static audit PASS) |
-| `register_bank` | `rtl/register_bank.v` | Complete (16 x 32-bit registers, static audit PASS) |
-| `safety_monitor` | `rtl/safety_monitor.v` | Complete (programmable thresholds, static audit PASS) |
-| `watchdog_timer` | `rtl/watchdog_timer.v` | Complete (magic-key refresh + reset pulse, static audit PASS) |
-| `interrupt_controller` | `rtl/interrupt_controller.v` | Complete (7-source edge latch + W1C, static audit PASS) |
-| `pwm_controller` | `rtl/pwm_controller.v` | Complete (prescaler + double-buffered duty, static audit PASS) |
-| `spi_controller` | `rtl/spi_controller.v` | Complete (SPI Mode-0 full-duplex master, static audit PASS) |
-| `automotive_soc_top` | `rtl/automotive_soc_top.v` | Complete (top-level integration, 100% port match) |
+| Module | File | Yosys Cells | Flip-Flops | Status |
+|---|---|---:|---:|---|
+| `apb_slave` | `rtl/apb_slave.v` | 70 | 2 | **PASS** |
+| `sensor_interface` | `rtl/sensor_interface.v` | 54 | 54 | **PASS** |
+| `register_bank` | `rtl/register_bank.v` | 497 | 87 | **PASS** |
+| `safety_monitor` | `rtl/safety_monitor.v` | 125 | 6 | **PASS** |
+| `watchdog_timer` | `rtl/watchdog_timer.v` | 151 | 19 | **PASS** |
+| `interrupt_controller` | `rtl/interrupt_controller.v` | 48 | 14 | **PASS** |
+| `pwm_controller` | `rtl/pwm_controller.v` | 165 | 25 | **PASS** |
+| `spi_controller` | `rtl/spi_controller.v` | 224 | 42 | **PASS** |
+| `automotive_soc_top` | `rtl/automotive_soc_top.v` | **1,334 total** | **249 total** | **PASS** |
 
-## 2. Completed Verification Testbenches (`verification/`)
+## 2. Simulation Results (`simulation/logs/`, Icarus Verilog 12.0)
 
-- `verification/tb_apb_slave.sv`
-- `verification/tb_safety_monitor.sv`
-- `verification/tb_watchdog.sv`
-- `verification/tb_interrupt_controller.sv`
-- `verification/tb_pwm.sv`
-- `verification/tb_automotive_soc.sv` (17 integrated scenarios + SPI slave model)
+| Testbench | Pass | Fail | Status |
+|---|---:|---:|---|
+| `verification/tb_apb_slave.sv` | 19 | 0 | **PASS** |
+| `verification/tb_safety_monitor.sv` | 9 | 0 | **PASS** |
+| `verification/tb_watchdog.sv` | 6 | 0 | **PASS** |
+| `verification/tb_interrupt_controller.sv` | 8 | 0 | **PASS** |
+| `verification/tb_pwm.sv` | 6 | 0 | **PASS** |
+| `verification/tb_automotive_soc.sv` | 27 | 0 | **PASS** |
+| **Total** | **75** | **0** | **PASS** |
 
-## 3. Tool Availability Summary
+## 3. Flow Execution Status
 
-| Tool | Status | Notes |
-|---|---|---|
-| Python 3.11.9 | **PASS** | Available & executed static Verilog audit |
-| Git 2.56.1.windows.2 | **PASS** | Available & repository initialized |
-| GitHub CLI (`gh`) 2.106.0 | **PASS** | Authenticated (`AnjaliPotekar2003`) |
-| OSS CAD Suite (`2026-12-30`) | **BLOCKED** | Official release extracted to `C:\tools\oss-cad-suite`; binaries are `NotSigned` and blocked by Windows Application Control policy |
-| Icarus Verilog (`iverilog` / `vvp`) | **BLOCKED** | Present in OSS CAD Suite; execution blocked by Windows Application Control |
-| GTKWave (`gtkwave`) | **BLOCKED** | Present in OSS CAD Suite; execution blocked by Windows Application Control |
-| Verilator (`verilator`) | **BLOCKED** | Present in OSS CAD Suite; execution blocked by Windows Application Control |
-| Yosys (`yosys`) | **BLOCKED** | Present in OSS CAD Suite; execution blocked by Windows Application Control |
-| OpenROAD (`openroad`) | **BLOCKED** | Not installed; no PDK or WSL2 present |
+| Phase | Tool | Status | Details |
+|---|---|---|---|
+| Python Static Structural & Port Audit | Python 3.11.9 | **PASS** | 9/9 RTL modules, 6/6 testbenches, 0 structural/port errors |
+| RTL Simulation Regression | Icarus Verilog `12.0` (`-g2012`) | **PASS** | Verified on Ubuntu CI (`52981722219`), **75/75 PASS** |
+| RTL Linting | Verilator `5.032` (`-Wall`) | **PASS** | **0 warnings, 0 errors** (`synthesis/reports/verilator_lint.txt`) |
+| Logic Synthesis | Yosys `0.52` | **PASS** | **1,334 cells** (249 FFs, 1,085 comb), 0 problems (`synthesis/netlist/automotive_soc_netlist.v`) |
+| Local Windows EDA Execution | OSS CAD Suite (`2026-12-30`) | **BLOCKED** | Upstream binaries are `NotSigned` and blocked by Windows Application Control |
+| Physical Design | OpenROAD + PDK | **BLOCKED** | OpenROAD and standard-cell PDK not installed ([details](docs/physical_design_limitations.md)) |
+| Automation Scripts (`scripts/*.bat`, `synth.ys`) | Batch / Yosys | **PASS** | Committed with exit codes |
+| Documentation (`README.md`, `docs/*.md`) | Markdown / Mermaid | **PASS** | Updated with verified simulation, lint, and synthesis metrics |
+| GitHub Repository & CI | Git / `gh` / GitHub Actions | **PASS** | Public repo live with green CI badge and committed reports |
 
-## 4. Flow Execution Status
+## 4. Known Limitations
 
-| Phase | Status | Details |
-|---|---|---|
-| Python Static Structural & Port Audit | **PASS** | 9/9 RTL modules, 6/6 testbenches, 0 structural/port errors |
-| RTL Simulation Regression (`iverilog`/`vvp`) | **BLOCKED** | Not executed due to Windows Application Control block on unsigned `iverilog.exe` |
-| RTL Linting (`verilator`) | **BLOCKED** | Not executed due to Windows Application Control block |
-| Logic Synthesis (`yosys`) | **BLOCKED** | Not executed due to Windows Application Control block |
-| Physical Design (`openroad`) | **BLOCKED** | OpenROAD + standard-cell PDK unavailable; documented in `docs/physical_design_limitations.md` |
-| Automation Scripts (`scripts/*.bat`, `synth.ys`) | **PASS** | Created with accurate exit codes and local OSS CAD Suite hook |
-| Documentation (`README.md`, `docs/*.md`) | **PASS** | Complete, technically consistent with actual RTL, no fabricated metrics |
-| GitHub CI Workflow (`.github/workflows/ci.yml`) | **PASS** | Ready to run `iverilog`, `verilator`, and `yosys` automatically on `ubuntu-latest` |
-| Git Repository Initialization & Local Commit | **PASS** | Ready for user-approved push to `automotive-safety-monitoring-soc` |
-
-## 5. Known Limitations
-
-1. Local Windows execution of OSS CAD Suite binaries (`iverilog`, `gtkwave`, `yosys`, `verilator`) is blocked by Windows Application Control because the upstream release binaries are unsigned. No OS security policy was bypassed.
-2. No simulation waveforms, lint reports, or synthesis netlist could be generated locally until tools run under WSL2/Ubuntu, GitHub Actions CI, or a permitted host.
-3. Physical design (RTL-to-GDSII) requires OpenROAD, a PDK (e.g., SKY130), and SDC timing constraints.
-
-## 6. GitHub Readiness
-
-- `.gitignore`, `LICENSE` (MIT), `README.md`, and `.github/workflows/ci.yml` are in place.
-- Git repository initialized locally with an initial commit.
-- **Not pushed / not published** — awaiting explicit user confirmation to create the public repository `automotive-safety-monitoring-soc` and push.
+1. Local Windows execution of OSS CAD Suite binaries (`iverilog`, `gtkwave`, `yosys`, `verilator`) is blocked by Windows Application Control because the upstream release binaries are unsigned. Real `.vcd` waveforms are saved locally in `simulation/waveforms/` (excluded from Git via `.gitignore`).
+2. Physical design (RTL-to-GDSII) requires OpenROAD, a standard-cell PDK (e.g., SKY130), and SDC timing constraints.
+3. Yosys synthesis is technology-independent (generic cells); no area, power, or signoff timing numbers are fabricated.

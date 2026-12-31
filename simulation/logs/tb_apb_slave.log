@@ -1,0 +1,24 @@
+VCD info: dumpfile simulation/waveforms/tb_apb_slave.vcd opened for output.
+[PASS] Reset outputs inactive
+[PASS] APB write PREADY addr=0x10
+[PASS] Valid write has no PSLVERR
+[PASS] APB read PREADY addr=0x10
+[PASS] Valid read has no PSLVERR
+[PASS] Readback matches written value (0xAA)
+[PASS] APB write PREADY addr=0x3c
+[PASS] Max valid addr 0x3C write ok
+[PASS] APB read PREADY addr=0x3c
+[PASS] Max valid addr 0x3C readback ok
+[PASS] APB write PREADY addr=0x12
+[PASS] Unaligned write asserts PSLVERR
+[PASS] APB read PREADY addr=0x13
+[PASS] Unaligned read asserts PSLVERR and returns 0
+[PASS] APB write PREADY addr=0x40
+[PASS] Out-of-range write 0x40 asserts PSLVERR
+[PASS] APB read PREADY addr=0x80
+[PASS] Out-of-range read 0x80 asserts PSLVERR and returns 0
+[PASS] Back-to-back write->read data match
+=============================================
+tb_apb_slave SUMMARY: PASS=19 FAIL=0
+=============================================
+verification/tb_apb_slave.sv:209: $finish called at 330000 (1ps)

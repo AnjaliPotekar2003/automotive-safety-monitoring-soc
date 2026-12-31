@@ -1,0 +1,2726 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `scripts/synth.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/apb_slave.v
+Parsing SystemVerilog input from `rtl/apb_slave.v' to AST representation.
+Generating RTLIL representation for module `\apb_slave'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/sensor_interface.v
+Parsing SystemVerilog input from `rtl/sensor_interface.v' to AST representation.
+Generating RTLIL representation for module `\sensor_interface'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/register_bank.v
+Parsing SystemVerilog input from `rtl/register_bank.v' to AST representation.
+Generating RTLIL representation for module `\register_bank'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/safety_monitor.v
+Parsing SystemVerilog input from `rtl/safety_monitor.v' to AST representation.
+Generating RTLIL representation for module `\safety_monitor'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/watchdog_timer.v
+Parsing SystemVerilog input from `rtl/watchdog_timer.v' to AST representation.
+Generating RTLIL representation for module `\watchdog_timer'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/interrupt_controller.v
+Parsing SystemVerilog input from `rtl/interrupt_controller.v' to AST representation.
+Generating RTLIL representation for module `\interrupt_controller'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/pwm_controller.v
+Parsing SystemVerilog input from `rtl/pwm_controller.v' to AST representation.
+Generating RTLIL representation for module `\pwm_controller'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/spi_controller.v
+Parsing SystemVerilog input from `rtl/spi_controller.v' to AST representation.
+Generating RTLIL representation for module `\spi_controller'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: rtl/automotive_soc_top.v
+Parsing SystemVerilog input from `rtl/automotive_soc_top.v' to AST representation.
+Generating RTLIL representation for module `\automotive_soc_top'.
+Successfully finished Verilog frontend.
+
+10. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1. Analyzing design hierarchy..
+Top module:  \automotive_soc_top
+Used module:     \spi_controller
+Used module:     \pwm_controller
+Used module:     \interrupt_controller
+Used module:     \watchdog_timer
+Used module:     \safety_monitor
+Used module:     \register_bank
+Used module:     \sensor_interface
+Used module:     \apb_slave
+Parameter \DATA_WIDTH = 8
+Parameter \DIV_WIDTH = 8
+
+10.2. Executing AST frontend in derive mode using pre-parsed AST for module `\spi_controller'.
+Parameter \DATA_WIDTH = 8
+Parameter \DIV_WIDTH = 8
+Generating RTLIL representation for module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Parameter \PWM_WIDTH = 8
+Parameter \PRESC_BITS = 8
+
+10.3. Executing AST frontend in derive mode using pre-parsed AST for module `\pwm_controller'.
+Parameter \PWM_WIDTH = 8
+Parameter \PRESC_BITS = 8
+Generating RTLIL representation for module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Parameter \NUM_IRQS = 7
+
+10.4. Executing AST frontend in derive mode using pre-parsed AST for module `\interrupt_controller'.
+Parameter \NUM_IRQS = 7
+Generating RTLIL representation for module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Parameter \WDT_WIDTH = 16
+
+10.5. Executing AST frontend in derive mode using pre-parsed AST for module `\watchdog_timer'.
+Parameter \WDT_WIDTH = 16
+Generating RTLIL representation for module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Parameter \ADDR_WIDTH = 8
+Parameter \DATA_WIDTH = 32
+Parameter \DEFAULT_TEMP_TH = 8'01101001
+Parameter \DEFAULT_BATT_TH = 8'01101110
+Parameter \DEFAULT_SPD_TH = 8'01111000
+Parameter \DEFAULT_WDT_VAL = 16'0000000100000000
+Parameter \WDT_REFRESH_KEY = 165
+
+10.6. Executing AST frontend in derive mode using pre-parsed AST for module `\register_bank'.
+Parameter \ADDR_WIDTH = 8
+Parameter \DATA_WIDTH = 32
+Parameter \DEFAULT_TEMP_TH = 8'01101001
+Parameter \DEFAULT_BATT_TH = 8'01101110
+Parameter \DEFAULT_SPD_TH = 8'01111000
+Parameter \DEFAULT_WDT_VAL = 16'0000000100000000
+Parameter \WDT_REFRESH_KEY = 165
+Generating RTLIL representation for module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Parameter \SENSOR_WIDTH = 8
+Parameter \FAULT_WIDTH = 3
+
+10.7. Executing AST frontend in derive mode using pre-parsed AST for module `\sensor_interface'.
+Parameter \SENSOR_WIDTH = 8
+Parameter \FAULT_WIDTH = 3
+Generating RTLIL representation for module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Parameter \ADDR_WIDTH = 8
+Parameter \DATA_WIDTH = 32
+Parameter \MAX_ADDR = 8'00111100
+
+10.8. Executing AST frontend in derive mode using pre-parsed AST for module `\apb_slave'.
+Parameter \ADDR_WIDTH = 8
+Parameter \DATA_WIDTH = 32
+Parameter \MAX_ADDR = 8'00111100
+Generating RTLIL representation for module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+
+10.9. Analyzing design hierarchy..
+Top module:  \automotive_soc_top
+Used module:     $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller
+Used module:     $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller
+Used module:     $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111
+Used module:     $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000
+Used module:     \safety_monitor
+Used module:     $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank
+Used module:     $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface
+Used module:     $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave
+
+10.10. Analyzing design hierarchy..
+Top module:  \automotive_soc_top
+Used module:     $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller
+Used module:     $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller
+Used module:     $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111
+Used module:     $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000
+Used module:     \safety_monitor
+Used module:     $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank
+Used module:     $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface
+Used module:     $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave
+Removing unused module `\spi_controller'.
+Removing unused module `\pwm_controller'.
+Removing unused module `\interrupt_controller'.
+Removing unused module `\watchdog_timer'.
+Removing unused module `\register_bank'.
+Removing unused module `\sensor_interface'.
+Removing unused module `\apb_slave'.
+Removed 7 unused modules.
+
+11. Executing PROC pass (convert processes to netlists).
+
+11.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+11.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 6 switch rules as full_case in process $proc$rtl/apb_slave.v:67$146 in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Marked 1 switch rules as full_case in process $proc$rtl/apb_slave.v:58$144 in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Marked 1 switch rules as full_case in process $proc$rtl/sensor_interface.v:39$139 in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Marked 2 switch rules as full_case in process $proc$rtl/register_bank.v:156$138 in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Marked 1 switch rules as full_case in process $proc$rtl/register_bank.v:112$136 in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Marked 5 switch rules as full_case in process $proc$rtl/watchdog_timer.v:34$119 in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Marked 1 switch rules as full_case in process $proc$rtl/safety_monitor.v:52$57 in module safety_monitor.
+Marked 1 switch rules as full_case in process $proc$rtl/interrupt_controller.v:41$114 in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Marked 4 switch rules as full_case in process $proc$rtl/pwm_controller.v:35$103 in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Marked 7 switch rules as full_case in process $proc$rtl/spi_controller.v:47$92 in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Removed a total of 0 dead cases.
+
+11.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 20 redundant assignments.
+Promoted 2 assignments to connections.
+
+11.4. Executing PROC_INIT pass (extract init attributes).
+
+11.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \presetn in `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.$proc$rtl/apb_slave.v:58$144'.
+Found async reset \rst_n in `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.$proc$rtl/sensor_interface.v:39$139'.
+Found async reset \rst_n in `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+Found async reset \rst_n in `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.$proc$rtl/watchdog_timer.v:34$119'.
+Found async reset \rst_n in `\safety_monitor.$proc$rtl/safety_monitor.v:52$57'.
+Found async reset \rst_n in `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.$proc$rtl/interrupt_controller.v:41$114'.
+Found async reset \rst_n in `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.$proc$rtl/pwm_controller.v:35$103'.
+Found async reset \rst_n in `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+
+11.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~25 debug messages>
+
+11.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.$proc$rtl/apb_slave.v:67$146'.
+     1/6: $6\next_state[1:0]
+     2/6: $5\next_state[1:0]
+     3/6: $4\next_state[1:0]
+     4/6: $3\next_state[1:0]
+     5/6: $2\next_state[1:0]
+     6/6: $1\next_state[1:0]
+Creating decoders for process `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.$proc$rtl/apb_slave.v:58$144'.
+     1/1: $0\state[1:0]
+Creating decoders for process `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.$proc$rtl/sensor_interface.v:39$139'.
+     1/8: $0\fault_sync[2:0]
+     2/8: $0\speed_sync[7:0]
+     3/8: $0\batt_sync[7:0]
+     4/8: $0\temp_sync[7:0]
+     5/8: $0\fault_meta[2:0]
+     6/8: $0\speed_meta[7:0]
+     7/8: $0\batt_meta[7:0]
+     8/8: $0\temp_meta[7:0]
+Creating decoders for process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:156$138'.
+     1/2: $2\rdata[31:0]
+     2/2: $1\rdata[31:0]
+Creating decoders for process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+     1/13: $0\ctrl_reg[4:0]
+     2/13: $0\spi_tx_data[7:0]
+     3/13: $0\spi_clk_div[7:0]
+     4/13: $0\spi_en[0:0]
+     5/13: $0\pwm_duty[7:0]
+     6/13: $0\pwm_prescaler[7:0]
+     7/13: $0\pwm_en[0:0]
+     8/13: $0\wdt_load_val[15:0]
+     9/13: $0\wdt_en[0:0]
+    10/13: $0\speed_threshold[7:0]
+    11/13: $0\batt_threshold[7:0]
+    12/13: $0\temp_threshold[7:0]
+    13/13: $0\int_enable[6:0]
+Creating decoders for process `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.$proc$rtl/watchdog_timer.v:34$119'.
+     1/4: $0\counter[15:0]
+     2/4: $0\wdt_reset_out[0:0]
+     3/4: $0\wdt_en_prev[0:0]
+     4/4: $0\wdt_timeout[0:0]
+Creating decoders for process `\safety_monitor.$proc$rtl/safety_monitor.v:52$57'.
+     1/4: $0\sensor_fault_flag[2:0]
+     2/4: $0\overspeed_warn[0:0]
+     3/4: $0\low_batt_warn[0:0]
+     4/4: $0\overtemp_warn[0:0]
+Creating decoders for process `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.$proc$rtl/interrupt_controller.v:41$114'.
+     1/2: $0\int_status[6:0]
+     2/2: $0\irq_sources_prev[6:0]
+Creating decoders for process `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.$proc$rtl/pwm_controller.v:35$103'.
+     1/4: $0\pwm_out[0:0]
+     2/4: $0\presc_cnt[7:0]
+     3/4: $0\duty_shadow[7:0]
+     4/4: $0\pwm_cnt[7:0]
+Creating decoders for process `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+     1/11: $0\bit_idx[3:0]
+     2/11: $0\rx_shift[7:0]
+     3/11: $0\tx_shift[7:0]
+     4/11: $0\div_cnt[7:0]
+     5/11: $0\spi_cs_n[0:0]
+     6/11: $0\spi_mosi[0:0]
+     7/11: $0\spi_sclk[0:0]
+     8/11: $0\rx_data[7:0]
+     9/11: $0\spi_done[0:0]
+    10/11: $0\spi_busy[0:0]
+    11/11: $0\state[1:0]
+
+11.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.\next_state' from process `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.$proc$rtl/apb_slave.v:67$146'.
+No latch inferred for signal `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.\rdata' from process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:156$138'.
+
+11.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.\state' using process `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.$proc$rtl/apb_slave.v:58$144'.
+  created $adff cell `$procdff$590' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.\temp_sync' using process `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.$proc$rtl/sensor_interface.v:39$139'.
+  created $adff cell `$procdff$595' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.\batt_sync' using process `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.$proc$rtl/sensor_interface.v:39$139'.
+  created $adff cell `$procdff$600' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.\speed_sync' using process `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.$proc$rtl/sensor_interface.v:39$139'.
+  created $adff cell `$procdff$605' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.\fault_sync' using process `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.$proc$rtl/sensor_interface.v:39$139'.
+  created $adff cell `$procdff$610' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.\temp_meta' using process `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.$proc$rtl/sensor_interface.v:39$139'.
+  created $adff cell `$procdff$615' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.\batt_meta' using process `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.$proc$rtl/sensor_interface.v:39$139'.
+  created $adff cell `$procdff$620' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.\speed_meta' using process `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.$proc$rtl/sensor_interface.v:39$139'.
+  created $adff cell `$procdff$625' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.\fault_meta' using process `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.$proc$rtl/sensor_interface.v:39$139'.
+  created $adff cell `$procdff$630' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.\int_enable' using process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+  created $adff cell `$procdff$635' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.\temp_threshold' using process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+  created $adff cell `$procdff$640' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.\batt_threshold' using process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+  created $adff cell `$procdff$645' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.\speed_threshold' using process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+  created $adff cell `$procdff$650' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.\wdt_en' using process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+  created $adff cell `$procdff$655' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.\wdt_load_val' using process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+  created $adff cell `$procdff$660' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.\pwm_en' using process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+  created $adff cell `$procdff$665' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.\pwm_prescaler' using process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+  created $adff cell `$procdff$670' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.\pwm_duty' using process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+  created $adff cell `$procdff$675' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.\spi_en' using process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+  created $adff cell `$procdff$680' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.\spi_clk_div' using process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+  created $adff cell `$procdff$685' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.\spi_tx_data' using process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+  created $adff cell `$procdff$690' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.\ctrl_reg' using process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+  created $adff cell `$procdff$695' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.\wdt_timeout' using process `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.$proc$rtl/watchdog_timer.v:34$119'.
+  created $adff cell `$procdff$700' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.\wdt_reset_out' using process `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.$proc$rtl/watchdog_timer.v:34$119'.
+  created $adff cell `$procdff$705' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.\counter' using process `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.$proc$rtl/watchdog_timer.v:34$119'.
+  created $adff cell `$procdff$710' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.\wdt_en_prev' using process `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.$proc$rtl/watchdog_timer.v:34$119'.
+  created $adff cell `$procdff$715' with positive edge clock and positive level reset.
+Creating register for signal `\safety_monitor.\overtemp_warn' using process `\safety_monitor.$proc$rtl/safety_monitor.v:52$57'.
+  created $adff cell `$procdff$720' with positive edge clock and positive level reset.
+Creating register for signal `\safety_monitor.\low_batt_warn' using process `\safety_monitor.$proc$rtl/safety_monitor.v:52$57'.
+  created $adff cell `$procdff$725' with positive edge clock and positive level reset.
+Creating register for signal `\safety_monitor.\overspeed_warn' using process `\safety_monitor.$proc$rtl/safety_monitor.v:52$57'.
+  created $adff cell `$procdff$730' with positive edge clock and positive level reset.
+Creating register for signal `\safety_monitor.\sensor_fault_flag' using process `\safety_monitor.$proc$rtl/safety_monitor.v:52$57'.
+  created $adff cell `$procdff$735' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.\int_status' using process `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.$proc$rtl/interrupt_controller.v:41$114'.
+  created $adff cell `$procdff$740' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.\irq_sources_prev' using process `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.$proc$rtl/interrupt_controller.v:41$114'.
+  created $adff cell `$procdff$745' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.\pwm_out' using process `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.$proc$rtl/pwm_controller.v:35$103'.
+  created $adff cell `$procdff$750' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.\presc_cnt' using process `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.$proc$rtl/pwm_controller.v:35$103'.
+  created $adff cell `$procdff$755' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.\pwm_cnt' using process `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.$proc$rtl/pwm_controller.v:35$103'.
+  created $adff cell `$procdff$760' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.\duty_shadow' using process `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.$proc$rtl/pwm_controller.v:35$103'.
+  created $adff cell `$procdff$765' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.\state' using process `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+  created $adff cell `$procdff$770' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.\spi_busy' using process `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+  created $adff cell `$procdff$775' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.\spi_done' using process `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+  created $adff cell `$procdff$780' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.\rx_data' using process `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+  created $adff cell `$procdff$785' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.\spi_sclk' using process `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+  created $adff cell `$procdff$790' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.\spi_mosi' using process `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+  created $adff cell `$procdff$795' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.\spi_cs_n' using process `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+  created $adff cell `$procdff$800' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.\div_cnt' using process `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+  created $adff cell `$procdff$805' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.\tx_shift' using process `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+  created $adff cell `$procdff$810' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.\rx_shift' using process `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+  created $adff cell `$procdff$815' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.\bit_idx' using process `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+  created $adff cell `$procdff$820' with positive edge clock and positive level reset.
+
+11.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+11.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 6 empty switches in `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.$proc$rtl/apb_slave.v:67$146'.
+Removing empty process `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.$proc$rtl/apb_slave.v:67$146'.
+Removing empty process `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.$proc$rtl/apb_slave.v:58$144'.
+Removing empty process `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.$proc$rtl/sensor_interface.v:39$139'.
+Found and cleaned up 2 empty switches in `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:156$138'.
+Removing empty process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:156$138'.
+Found and cleaned up 2 empty switches in `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+Removing empty process `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$proc$rtl/register_bank.v:112$136'.
+Found and cleaned up 5 empty switches in `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.$proc$rtl/watchdog_timer.v:34$119'.
+Removing empty process `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.$proc$rtl/watchdog_timer.v:34$119'.
+Removing empty process `safety_monitor.$proc$rtl/safety_monitor.v:52$57'.
+Removing empty process `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.$proc$rtl/interrupt_controller.v:41$114'.
+Found and cleaned up 3 empty switches in `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.$proc$rtl/pwm_controller.v:35$103'.
+Removing empty process `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.$proc$rtl/pwm_controller.v:35$103'.
+Found and cleaned up 7 empty switches in `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+Removing empty process `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$proc$rtl/spi_controller.v:47$92'.
+Cleaned up 25 empty switches.
+
+11.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module automotive_soc_top.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+<suppressed ~7 debug messages>
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+<suppressed ~16 debug messages>
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+<suppressed ~28 debug messages>
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+<suppressed ~15 debug messages>
+Optimizing module safety_monitor.
+<suppressed ~8 debug messages>
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+<suppressed ~4 debug messages>
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+<suppressed ~12 debug messages>
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+<suppressed ~51 debug messages>
+
+12. Executing OPT pass (performing simple optimizations).
+
+12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module automotive_soc_top.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module safety_monitor.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+
+12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+<suppressed ~42 debug messages>
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+<suppressed ~21 debug messages>
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+<suppressed ~81 debug messages>
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `\safety_monitor'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+<suppressed ~102 debug messages>
+Removed a total of 92 cells.
+
+12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \automotive_soc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$184.
+    dead port 1/2 on $mux $procmux$182.
+    dead port 2/2 on $mux $procmux$174.
+    dead port 2/2 on $mux $procmux$191.
+    dead port 1/2 on $mux $procmux$200.
+    dead port 2/2 on $mux $procmux$210.
+    dead port 2/2 on $mux $procmux$202.
+Running muxtree optimizer on module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$235.
+Running muxtree optimizer on module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \safety_monitor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 8 multiplexer ports.
+<suppressed ~36 debug messages>
+
+12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \automotive_soc_top.
+  Optimizing cells in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+  Optimizing cells in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+  Optimizing cells in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+  Optimizing cells in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+  Optimizing cells in module \safety_monitor.
+  Optimizing cells in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+  Optimizing cells in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+  Optimizing cells in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Performed a total of 0 changes.
+
+12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\safety_monitor'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+12.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$655 ($adff) from module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank (D = \wdata [0], Q = \wdt_en).
+Adding EN signal on $procdff$695 ($adff) from module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank (D = \wdata [4:0], Q = \ctrl_reg).
+Adding EN signal on $procdff$635 ($adff) from module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank (D = \wdata [6:0], Q = \int_enable).
+Adding EN signal on $procdff$675 ($adff) from module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank (D = \wdata [7:0], Q = \pwm_duty).
+Adding EN signal on $procdff$640 ($adff) from module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank (D = \wdata [7:0], Q = \temp_threshold).
+Adding EN signal on $procdff$680 ($adff) from module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank (D = \wdata [0], Q = \spi_en).
+Adding EN signal on $procdff$660 ($adff) from module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank (D = \wdata [31:16], Q = \wdt_load_val).
+Adding EN signal on $procdff$645 ($adff) from module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank (D = \wdata [7:0], Q = \batt_threshold).
+Adding EN signal on $procdff$670 ($adff) from module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank (D = \wdata [15:8], Q = \pwm_prescaler).
+Adding EN signal on $procdff$690 ($adff) from module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank (D = \wdata [7:0], Q = \spi_tx_data).
+Adding EN signal on $procdff$650 ($adff) from module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank (D = \wdata [7:0], Q = \speed_threshold).
+Adding EN signal on $procdff$685 ($adff) from module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank (D = \wdata [15:8], Q = \spi_clk_div).
+Adding EN signal on $procdff$665 ($adff) from module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank (D = \wdata [0], Q = \pwm_en).
+Adding EN signal on $procdff$700 ($adff) from module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000 (D = $procmux$381_Y, Q = \wdt_timeout).
+Adding EN signal on $procdff$765 ($adff) from module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller (D = $procmux$399_Y, Q = \duty_shadow).
+Adding EN signal on $procdff$760 ($adff) from module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller (D = $procmux$408_Y, Q = \pwm_cnt).
+Adding EN signal on $procdff$785 ($adff) from module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller (D = \rx_shift, Q = \rx_data).
+Adding EN signal on $procdff$820 ($adff) from module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller (D = $procmux$427_Y, Q = \bit_idx).
+Adding EN signal on $procdff$770 ($adff) from module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller (D = $procmux$584_Y, Q = \state).
+Adding EN signal on $procdff$805 ($adff) from module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller (D = $procmux$478_Y, Q = \div_cnt).
+Adding EN signal on $procdff$790 ($adff) from module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller (D = $procmux$529_Y, Q = \spi_sclk).
+Adding EN signal on $procdff$775 ($adff) from module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller (D = $procmux$562_Y, Q = \spi_busy).
+Adding EN signal on $procdff$810 ($adff) from module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller (D = $procmux$456_Y, Q = \tx_shift).
+Adding EN signal on $procdff$800 ($adff) from module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller (D = $procmux$490_Y, Q = \spi_cs_n).
+Adding EN signal on $procdff$780 ($adff) from module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller (D = $procmux$550_Y, Q = \spi_done).
+Adding EN signal on $procdff$795 ($adff) from module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller (D = $procmux$512_Y, Q = \spi_mosi).
+Adding EN signal on $procdff$815 ($adff) from module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller (D = $procmux$437_Y, Q = \rx_shift).
+
+12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \safety_monitor..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Removed 53 unused cells and 367 unused wires.
+<suppressed ~61 debug messages>
+
+12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+<suppressed ~1 debug messages>
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \automotive_soc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \safety_monitor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+  Optimizing cells in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+    New ctrl vector for $pmux cell $procmux$468: { $procmux$425_CMP $auto$opt_reduce.cc:137:opt_pmux$985 }
+  Optimizing cells in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+  Optimizing cells in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+  Optimizing cells in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+  Optimizing cells in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+  Optimizing cells in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+  Optimizing cells in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+  Optimizing cells in module \automotive_soc_top.
+  Optimizing cells in module \safety_monitor.
+Performed a total of 1 changes.
+
+12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+<suppressed ~81 debug messages>
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 31 cells.
+
+12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+Removed 0 unused cells and 31 unused wires.
+<suppressed ~3 debug messages>
+
+12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+12.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \automotive_soc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \safety_monitor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+12.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+  Optimizing cells in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+  Optimizing cells in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+  Optimizing cells in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+  Optimizing cells in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+  Optimizing cells in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+  Optimizing cells in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+  Optimizing cells in module \automotive_soc_top.
+  Optimizing cells in module \safety_monitor.
+Performed a total of 0 changes.
+
+12.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 0 cells.
+
+12.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+
+12.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+12.23. Finished OPT passes. (There is nothing left to do.)
+
+13. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller...
+Checking module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller...
+Checking module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave...
+Checking module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface...
+Checking module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank...
+Checking module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111...
+Checking module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000...
+Checking module automotive_soc_top...
+Checking module safety_monitor...
+Found and reported 0 problems.
+
+14. Executing SYNTH pass.
+
+14.1. Executing HIERARCHY pass (managing design hierarchy).
+
+14.1.1. Analyzing design hierarchy..
+Top module:  \automotive_soc_top
+Used module:     $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave
+Used module:     $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111
+Used module:     $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller
+Used module:     $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank
+Used module:     \safety_monitor
+Used module:     $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface
+Used module:     $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller
+Used module:     $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000
+
+14.1.2. Analyzing design hierarchy..
+Top module:  \automotive_soc_top
+Used module:     $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave
+Used module:     $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111
+Used module:     $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller
+Used module:     $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank
+Used module:     \safety_monitor
+Used module:     $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface
+Used module:     $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller
+Used module:     $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000
+Removed 0 unused modules.
+
+14.2. Executing PROC pass (convert processes to netlists).
+
+14.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+14.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+14.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+14.2.4. Executing PROC_INIT pass (extract init attributes).
+
+14.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+14.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+14.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+14.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+14.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+14.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+14.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+14.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+
+14.5. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller...
+Checking module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller...
+Checking module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave...
+Checking module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface...
+Checking module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank...
+Checking module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111...
+Checking module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000...
+Checking module automotive_soc_top...
+Checking module safety_monitor...
+Found and reported 0 problems.
+
+14.6. Executing OPT pass (performing simple optimizations).
+
+14.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 0 cells.
+
+14.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \automotive_soc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \safety_monitor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+14.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+  Optimizing cells in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+  Optimizing cells in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+  Optimizing cells in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+  Optimizing cells in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+  Optimizing cells in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+  Optimizing cells in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+  Optimizing cells in module \automotive_soc_top.
+  Optimizing cells in module \safety_monitor.
+Performed a total of 0 changes.
+
+14.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 0 cells.
+
+14.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+
+14.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.6.9. Finished OPT passes. (There is nothing left to do.)
+
+14.7. Executing FSM pass (extract and optimize FSM).
+
+14.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.state as FSM state register:
+    Circuit seems to be self-resetting.
+
+14.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+14.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+14.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+
+14.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+14.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+14.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+14.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+14.8. Executing OPT pass (performing simple optimizations).
+
+14.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 0 cells.
+
+14.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \automotive_soc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \safety_monitor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+14.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+  Optimizing cells in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+  Optimizing cells in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+  Optimizing cells in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+  Optimizing cells in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+  Optimizing cells in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+  Optimizing cells in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+  Optimizing cells in module \automotive_soc_top.
+  Optimizing cells in module \safety_monitor.
+Performed a total of 0 changes.
+
+14.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 0 cells.
+
+14.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+
+14.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.8.9. Finished OPT passes. (There is nothing left to do.)
+
+14.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 7 bits (of 8) from port B of cell $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.$add$rtl/pwm_controller.v:54$107 ($add).
+Removed top 7 bits (of 8) from port B of cell $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.$add$rtl/pwm_controller.v:57$108 ($add).
+Removed top 1 bits (of 2) from port B of cell $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.$auto$opt_dff.cc:195:make_patterns_logic$869 ($ne).
+Removed top 1 bits (of 3) from port B of cell $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.$auto$opt_dff.cc:195:make_patterns_logic$871 ($ne).
+Removed top 3 bits (of 4) from port B of cell $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$sub$rtl/spi_controller.v:101$98 ($sub).
+Removed top 7 bits (of 8) from port B of cell $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$add$rtl/spi_controller.v:122$101 ($add).
+Removed top 1 bits (of 2) from port B of cell $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$procmux$579_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$auto$opt_dff.cc:195:make_patterns_logic$926 ($ne).
+Removed top 3 bits (of 4) from port B of cell $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$auto$opt_dff.cc:195:make_patterns_logic$910 ($ne).
+Removed top 2 bits (of 3) from port B of cell $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$auto$opt_dff.cc:195:make_patterns_logic$890 ($ne).
+Removed top 1 bits (of 8) from FF cell $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$auto$ff.cc:266:slice$929 ($adffe).
+Removed top 1 bits (of 8) from mux cell $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$procmux$456 ($pmux).
+Removed top 1 bits (of 8) from mux cell $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$procmux$454 ($mux).
+Removed top 1 bits (of 8) from mux cell $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$procmux$458 ($mux).
+Removed top 1 bits (of 8) from mux cell $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$procmux$452 ($mux).
+Removed top 1 bits (of 8) from mux cell $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$procmux$449 ($mux).
+Removed top 1 bits (of 8) from wire $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$procmux$449_Y.
+Removed top 1 bits (of 8) from wire $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$procmux$452_Y.
+Removed top 1 bits (of 8) from wire $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$procmux$454_Y.
+Removed top 1 bits (of 8) from wire $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$procmux$456_Y.
+Removed top 1 bits (of 8) from wire $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.$procmux$458_Y.
+Removed top 1 bits (of 8) from wire $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.tx_shift.
+Removed top 1 bits (of 2) from port B of cell $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.$procmux$215_CMP0 ($eq).
+Removed top 1 bits (of 2) from mux cell $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.$procmux$179 ($mux).
+Removed top 1 bits (of 2) from mux cell $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.$procmux$172 ($mux).
+Removed top 2 bits (of 8) from port B of cell $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.$le$rtl/apb_slave.v:54$142 ($le).
+Removed top 1 bits (of 2) from wire $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.$5\next_state[1:0].
+Removed top 5 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$procmux$233_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$procmux$227_CMP0 ($eq).
+Removed top 4 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$procmux$232_CMP0 ($eq).
+Removed top 4 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$procmux$231_CMP0 ($eq).
+Removed top 2 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$procmux$225_CMP0 ($eq).
+Removed top 2 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$procmux$254_CMP0 ($eq).
+Removed top 2 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$procmux$270_CMP0 ($eq).
+Removed top 2 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$procmux$264_CMP0 ($eq).
+Removed top 2 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$procmux$284_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$procmux$310_CMP0 ($eq).
+Removed top 2 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$procmux$300_CMP0 ($eq).
+Removed top 2 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$eq$rtl/register_bank.v:103$128 ($eq).
+Removed top 24 bits (of 32) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$eq$rtl/register_bank.v:104$130 ($eq).
+Removed top 3 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$procmux$321_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$procmux$333_CMP0 ($eq).
+Removed top 2 bits (of 8) from port B of cell $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.$procmux$342_CMP0 ($eq).
+Removed top 15 bits (of 16) from port B of cell $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.$sub$rtl/watchdog_timer.v:62$124 ($sub).
+Removed top 1 bits (of 4) from port B of cell $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.$auto$opt_dff.cc:195:make_patterns_logic$864 ($ne).
+
+14.10. Executing PEEPOPT pass (run peephole optimizers).
+
+14.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~2 debug messages>
+
+14.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller:
+  creating $macc model for $add$rtl/pwm_controller.v:54$107 ($add).
+  creating $macc model for $add$rtl/pwm_controller.v:57$108 ($add).
+  creating $alu model for $macc $add$rtl/pwm_controller.v:57$108.
+  creating $alu model for $macc $add$rtl/pwm_controller.v:54$107.
+  creating $alu model for $ge$rtl/pwm_controller.v:33$102 ($ge): new $alu
+  creating $alu model for $lt$rtl/pwm_controller.v:61$109 ($lt): new $alu
+  creating $alu cell for $lt$rtl/pwm_controller.v:61$109: $auto$alumacc.cc:495:replace_alu$995
+  creating $alu cell for $ge$rtl/pwm_controller.v:33$102: $auto$alumacc.cc:495:replace_alu$1000
+  creating $alu cell for $add$rtl/pwm_controller.v:54$107: $auto$alumacc.cc:495:replace_alu$1013
+  creating $alu cell for $add$rtl/pwm_controller.v:57$108: $auto$alumacc.cc:495:replace_alu$1016
+  created 4 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller:
+  creating $macc model for $add$rtl/spi_controller.v:122$101 ($add).
+  creating $macc model for $sub$rtl/spi_controller.v:101$98 ($sub).
+  creating $alu model for $macc $sub$rtl/spi_controller.v:101$98.
+  creating $alu model for $macc $add$rtl/spi_controller.v:122$101.
+  creating $alu model for $ge$rtl/spi_controller.v:112$100 ($ge): new $alu
+  creating $alu cell for $ge$rtl/spi_controller.v:112$100: $auto$alumacc.cc:495:replace_alu$1020
+  creating $alu cell for $add$rtl/spi_controller.v:122$101: $auto$alumacc.cc:495:replace_alu$1033
+  creating $alu cell for $sub$rtl/spi_controller.v:101$98: $auto$alumacc.cc:495:replace_alu$1036
+  created 3 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave:
+  creating $alu model for $le$rtl/apb_slave.v:54$142 ($le): new $alu
+  creating $alu cell for $le$rtl/apb_slave.v:54$142: $auto$alumacc.cc:495:replace_alu$1040
+  created 1 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000:
+  creating $macc model for $sub$rtl/watchdog_timer.v:62$124 ($sub).
+  creating $alu model for $macc $sub$rtl/watchdog_timer.v:62$124.
+  creating $alu cell for $sub$rtl/watchdog_timer.v:62$124: $auto$alumacc.cc:495:replace_alu$1049
+  created 1 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module automotive_soc_top:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module safety_monitor:
+  creating $alu model for $gt$rtl/safety_monitor.v:47$47 ($gt): new $alu
+  creating $alu model for $gt$rtl/safety_monitor.v:49$53 ($gt): new $alu
+  creating $alu model for $lt$rtl/safety_monitor.v:48$50 ($lt): new $alu
+  creating $alu cell for $lt$rtl/safety_monitor.v:48$50: $auto$alumacc.cc:495:replace_alu$1055
+  creating $alu cell for $gt$rtl/safety_monitor.v:49$53: $auto$alumacc.cc:495:replace_alu$1060
+  creating $alu cell for $gt$rtl/safety_monitor.v:47$47: $auto$alumacc.cc:495:replace_alu$1071
+  created 3 $alu and 0 $macc cells.
+
+14.13. Executing SHARE pass (SAT-based resource sharing).
+
+14.14. Executing OPT pass (performing simple optimizations).
+
+14.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 0 cells.
+
+14.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \automotive_soc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \safety_monitor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+14.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+  Optimizing cells in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+  Optimizing cells in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+  Optimizing cells in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+  Optimizing cells in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+  Optimizing cells in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+  Optimizing cells in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+  Optimizing cells in module \automotive_soc_top.
+  Optimizing cells in module \safety_monitor.
+Performed a total of 0 changes.
+
+14.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 0 cells.
+
+14.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~4 debug messages>
+
+14.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \automotive_soc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \safety_monitor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+14.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+  Optimizing cells in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+  Optimizing cells in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+  Optimizing cells in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+  Optimizing cells in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+  Optimizing cells in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+  Optimizing cells in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+  Optimizing cells in module \automotive_soc_top.
+  Optimizing cells in module \safety_monitor.
+Performed a total of 0 changes.
+
+14.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 0 cells.
+
+14.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+
+14.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.14.16. Finished OPT passes. (There is nothing left to do.)
+
+14.15. Executing MEMORY pass.
+
+14.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+14.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+14.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+14.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+14.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+14.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+
+14.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+14.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+14.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+
+14.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+14.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+
+14.17. Executing OPT pass (performing simple optimizations).
+
+14.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+<suppressed ~5 debug messages>
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+<suppressed ~40 debug messages>
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+<suppressed ~3 debug messages>
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+<suppressed ~6 debug messages>
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 0 cells.
+
+14.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+Removed 0 unused cells and 36 unused wires.
+<suppressed ~4 debug messages>
+
+14.17.5. Finished fast OPT passes.
+
+14.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+14.19. Executing OPT pass (performing simple optimizations).
+
+14.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+<suppressed ~2 debug messages>
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 0 cells.
+
+14.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \automotive_soc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \safety_monitor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+14.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+  Optimizing cells in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+    New ctrl vector for $pmux cell $procmux$518: $procmux$422_CMP
+    New ctrl vector for $pmux cell $procmux$568: { $procmux$425_CMP $procmux$422_CMP }
+  Optimizing cells in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+  Optimizing cells in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+    Consolidated identical input bits for $mux cell $procmux$197:
+      Old ports: A=2'00, B=2'10, Y=$3\next_state[1:0]
+      New ports: A=1'0, B=1'1, Y=$3\next_state[1:0] [1]
+      New connections: $3\next_state[1:0] [0] = 1'0
+  Optimizing cells in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+  Optimizing cells in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+  Optimizing cells in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+  Optimizing cells in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+  Optimizing cells in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+  Optimizing cells in module \automotive_soc_top.
+  Optimizing cells in module \safety_monitor.
+Performed a total of 3 changes.
+
+14.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 0 cells.
+
+14.19.6. Executing OPT_SHARE pass.
+
+14.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+14.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \automotive_soc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \safety_monitor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+14.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+  Optimizing cells in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+  Optimizing cells in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+  Optimizing cells in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+  Optimizing cells in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+  Optimizing cells in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+  Optimizing cells in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+  Optimizing cells in module \automotive_soc_top.
+  Optimizing cells in module \safety_monitor.
+Performed a total of 0 changes.
+
+14.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 0 cells.
+
+14.19.14. Executing OPT_SHARE pass.
+
+14.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+14.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \automotive_soc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \safety_monitor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+14.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+  Optimizing cells in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+  Optimizing cells in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+  Optimizing cells in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+  Optimizing cells in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+  Optimizing cells in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+  Optimizing cells in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+  Optimizing cells in module \automotive_soc_top.
+  Optimizing cells in module \safety_monitor.
+Performed a total of 0 changes.
+
+14.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 0 cells.
+
+14.19.22. Executing OPT_SHARE pass.
+
+14.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+
+14.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.19.26. Finished OPT passes. (There is nothing left to do.)
+
+14.20. Executing TECHMAP pass (map to technology primitives).
+
+14.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+14.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$a1665ef28c749ebcdbe9aecd466e644647b56463\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $adffe.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$7f1d45a92d0221fa6c256845bf4513df30042923\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$97565c3687be688407d1272a293bd9d0ae6852dc\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$ed40eaed6d7865a5f6e873e7da3aa6067d71cfbb\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod$521ce43182eecb9f60c72393a788160d2c356bf5\_90_pmux for cells of type $pmux.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1414 debug messages>
+
+14.21. Executing OPT pass (performing simple optimizations).
+
+14.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+<suppressed ~129 debug messages>
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+<suppressed ~166 debug messages>
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+<suppressed ~41 debug messages>
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+<suppressed ~836 debug messages>
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+<suppressed ~88 debug messages>
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+<suppressed ~33 debug messages>
+
+14.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+<suppressed ~45 debug messages>
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+<suppressed ~99 debug messages>
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+<suppressed ~12 debug messages>
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+<suppressed ~321 debug messages>
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+<suppressed ~24 debug messages>
+Removed a total of 167 cells.
+
+14.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+Removed 144 unused cells and 892 unused wires.
+<suppressed ~151 debug messages>
+
+14.21.5. Finished fast OPT passes.
+
+14.22. Executing ABC pass (technology mapping using ABC).
+
+14.22.1. Extracting gate netlist of module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller' to `<abc-temp-dir>/input.blif'..
+Extracted 180 gates and 214 wires to a netlist network with 33 inputs and 19 outputs.
+
+14.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+14.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:            ANDNOT cells:       54
+ABC RESULTS:              NAND cells:       11
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:       24
+ABC RESULTS:             ORNOT cells:       17
+ABC RESULTS:              XNOR cells:       15
+ABC RESULTS:               XOR cells:       14
+ABC RESULTS:        internal signals:      162
+ABC RESULTS:           input signals:       33
+ABC RESULTS:          output signals:       19
+Removing temp directory.
+
+14.22.2. Extracting gate netlist of module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller' to `<abc-temp-dir>/input.blif'..
+Extracted 210 gates and 260 wires to a netlist network with 48 inputs and 44 outputs.
+
+14.22.2.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+14.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       13
+ABC RESULTS:            ANDNOT cells:       64
+ABC RESULTS:               MUX cells:        7
+ABC RESULTS:              NAND cells:       10
+ABC RESULTS:               NOR cells:       14
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:       40
+ABC RESULTS:             ORNOT cells:       13
+ABC RESULTS:              XNOR cells:       12
+ABC RESULTS:               XOR cells:        6
+ABC RESULTS:        internal signals:      168
+ABC RESULTS:           input signals:       48
+ABC RESULTS:          output signals:       44
+Removing temp directory.
+
+14.22.3. Extracting gate netlist of module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave' to `<abc-temp-dir>/input.blif'..
+Extracted 86 gates and 132 wires to a netlist network with 45 inputs and 38 outputs.
+
+14.22.3.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+14.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:            ANDNOT cells:       48
+ABC RESULTS:              NAND cells:        5
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       49
+ABC RESULTS:           input signals:       45
+ABC RESULTS:          output signals:       38
+Removing temp directory.
+
+14.22.4. Extracting gate netlist of module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface' to `<abc-temp-dir>/input.blif'..
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+14.22.5. Extracting gate netlist of module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank' to `<abc-temp-dir>/input.blif'..
+Extracted 434 gates and 615 wires to a netlist network with 180 inputs and 51 outputs.
+
+14.22.5.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+14.22.5.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:      205
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:      153
+ABC RESULTS:             ORNOT cells:       42
+ABC RESULTS:        internal signals:      384
+ABC RESULTS:           input signals:      180
+ABC RESULTS:          output signals:       51
+Removing temp directory.
+
+14.22.6. Extracting gate netlist of module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111' to `<abc-temp-dir>/input.blif'..
+Extracted 48 gates and 83 wires to a netlist network with 35 inputs and 8 outputs.
+
+14.22.6.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+14.22.6.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:       14
+ABC RESULTS:                OR cells:       13
+ABC RESULTS:        internal signals:       40
+ABC RESULTS:           input signals:       35
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+14.22.7. Extracting gate netlist of module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000' to `<abc-temp-dir>/input.blif'..
+Extracted 176 gates and 212 wires to a netlist network with 35 inputs and 19 outputs.
+
+14.22.7.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+14.22.7.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        5
+ABC RESULTS:            ANDNOT cells:       26
+ABC RESULTS:               MUX cells:       64
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:       15
+ABC RESULTS:               NOT cells:        6
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:             ORNOT cells:        5
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:               XOR cells:       14
+ABC RESULTS:        internal signals:      158
+ABC RESULTS:           input signals:       35
+ABC RESULTS:          output signals:       19
+Removing temp directory.
+
+14.22.8. Extracting gate netlist of module `\automotive_soc_top' to `<abc-temp-dir>/input.blif'..
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+14.22.9. Extracting gate netlist of module `\safety_monitor' to `<abc-temp-dir>/input.blif'..
+Extracted 152 gates and 209 wires to a netlist network with 56 inputs and 6 outputs.
+
+14.22.9.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+14.22.9.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:            ANDNOT cells:       57
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:                OR cells:       12
+ABC RESULTS:             ORNOT cells:       23
+ABC RESULTS:              XNOR cells:        7
+ABC RESULTS:               XOR cells:       16
+ABC RESULTS:        internal signals:      147
+ABC RESULTS:           input signals:       56
+ABC RESULTS:          output signals:        6
+Removing temp directory.
+
+14.23. Executing OPT pass (performing simple optimizations).
+
+14.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller.
+Optimizing module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller.
+Optimizing module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave.
+Optimizing module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface.
+Optimizing module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank.
+<suppressed ~9 debug messages>
+Optimizing module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111.
+Optimizing module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000.
+<suppressed ~32 debug messages>
+Optimizing module automotive_soc_top.
+Optimizing module safety_monitor.
+
+14.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Finding identical cells in module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Finding identical cells in module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Finding identical cells in module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Finding identical cells in module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Finding identical cells in module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+<suppressed ~21 debug messages>
+Finding identical cells in module `\automotive_soc_top'.
+Finding identical cells in module `\safety_monitor'.
+Removed a total of 10 cells.
+
+14.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+Removed 2 unused cells and 1029 unused wires.
+<suppressed ~14 debug messages>
+
+14.23.5. Finished fast OPT passes.
+
+14.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `automotive_soc_top'. Setting top module to automotive_soc_top.
+
+14.24.1. Analyzing design hierarchy..
+Top module:  \automotive_soc_top
+Used module:     $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave
+Used module:     $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111
+Used module:     $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller
+Used module:     $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank
+Used module:     \safety_monitor
+Used module:     $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface
+Used module:     $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller
+Used module:     $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000
+
+14.24.2. Analyzing design hierarchy..
+Top module:  \automotive_soc_top
+Used module:     $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave
+Used module:     $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111
+Used module:     $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller
+Used module:     $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank
+Used module:     \safety_monitor
+Used module:     $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface
+Used module:     $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller
+Used module:     $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000
+Removed 0 unused modules.
+
+14.25. Printing statistics.
+
+=== $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller ===
+
+   Number of wires:                135
+   Number of wire bits:            184
+   Number of public wires:           9
+   Number of public wire bits:      44
+   Number of ports:                  6
+   Number of port bits:             20
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                165
+     $_ANDNOT_                      54
+     $_AND_                          3
+     $_DFFE_PN0P_                   16
+     $_DFF_PN0_                      9
+     $_NAND_                        11
+     $_NOR_                          1
+     $_NOT_                          1
+     $_ORNOT_                       17
+     $_OR_                          24
+     $_XNOR_                        15
+     $_XOR_                         14
+
+=== $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller ===
+
+   Number of wires:                189
+   Number of wire bits:            245
+   Number of public wires:          18
+   Number of public wire bits:      63
+   Number of ports:                 13
+   Number of port bits:             34
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                224
+     $_ANDNOT_                      64
+     $_AND_                         13
+     $_DFFE_PN0P_                   41
+     $_DFFE_PN1P_                    1
+     $_MUX_                          7
+     $_NAND_                        10
+     $_NOR_                         14
+     $_NOT_                          3
+     $_ORNOT_                       13
+     $_OR_                          40
+     $_XNOR_                        12
+     $_XOR_                          6
+
+=== $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave ===
+
+   Number of wires:                 48
+   Number of wire bits:            188
+   Number of public wires:          18
+   Number of public wire bits:     158
+   Number of ports:                 15
+   Number of port bits:            153
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 70
+     $_ANDNOT_                      47
+     $_AND_                          3
+     $_DFF_PN0_                      2
+     $_NAND_                         4
+     $_NOR_                          4
+     $_ORNOT_                        4
+     $_OR_                           6
+
+=== $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface ===
+
+   Number of wires:                 14
+   Number of wire bits:             83
+   Number of public wires:          14
+   Number of public wire bits:      83
+   Number of ports:                 10
+   Number of port bits:             56
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 54
+     $_DFF_PN0_                     54
+
+=== $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank ===
+
+   Number of wires:                405
+   Number of wire bits:            597
+   Number of public wires:          36
+   Number of public wire bits:     228
+   Number of ports:                 35
+   Number of port bits:            223
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                497
+     $_ANDNOT_                     205
+     $_AND_                          1
+     $_DFFE_PN0N_                    8
+     $_DFFE_PN0P_                   59
+     $_DFFE_PN1N_                    1
+     $_DFFE_PN1P_                   19
+     $_NAND_                         8
+     $_NOT_                          1
+     $_ORNOT_                       42
+     $_OR_                         153
+
+=== $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111 ===
+
+   Number of wires:                 35
+   Number of wire bits:             71
+   Number of public wires:           8
+   Number of public wire bits:      38
+   Number of ports:                  7
+   Number of port bits:             31
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 48
+     $_ANDNOT_                      14
+     $_AND_                          7
+     $_DFF_PN0_                     14
+     $_OR_                          13
+
+=== $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000 ===
+
+   Number of wires:                127
+   Number of wire bits:            187
+   Number of public wires:          10
+   Number of public wire bits:      55
+   Number of ports:                  8
+   Number of port bits:             38
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                151
+     $_ANDNOT_                      26
+     $_AND_                          5
+     $_DFFE_PN0P_                    1
+     $_DFF_PN0_                     18
+     $_MUX_                         64
+     $_NAND_                         1
+     $_NOR_                          8
+     $_NOT_                          5
+     $_ORNOT_                        5
+     $_OR_                           3
+     $_XNOR_                         1
+     $_XOR_                         14
+
+=== automotive_soc_top ===
+
+   Number of wires:                 63
+   Number of wire bits:            370
+   Number of public wires:          63
+   Number of public wire bits:     370
+   Number of ports:                 22
+   Number of port bits:            116
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  8
+     $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller      1
+     $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller      1
+     $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave      1
+     $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface      1
+     $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank      1
+     $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111      1
+     $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000      1
+     safety_monitor                  1
+
+=== safety_monitor ===
+
+   Number of wires:                135
+   Number of wire bits:            183
+   Number of public wires:          22
+   Number of public wire bits:      70
+   Number of ports:                 18
+   Number of port bits:             64
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                125
+     $_ANDNOT_                      57
+     $_AND_                          3
+     $_DFF_PN0_                      6
+     $_NAND_                         1
+     $_ORNOT_                       23
+     $_OR_                          12
+     $_XNOR_                         7
+     $_XOR_                         16
+
+=== design hierarchy ===
+
+   automotive_soc_top                1
+     $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller      1
+     $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller      1
+     $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave      1
+     $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface      1
+     $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank      1
+     $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111      1
+     $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000      1
+     safety_monitor                  1
+
+   Number of wires:               1151
+   Number of wire bits:           2108
+   Number of public wires:         198
+   Number of public wire bits:    1109
+   Number of ports:                134
+   Number of port bits:            735
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1334
+     $_ANDNOT_                     467
+     $_AND_                         35
+     $_DFFE_PN0N_                    8
+     $_DFFE_PN0P_                  117
+     $_DFFE_PN1N_                    1
+     $_DFFE_PN1P_                   20
+     $_DFF_PN0_                    103
+     $_MUX_                         71
+     $_NAND_                        35
+     $_NOR_                         27
+     $_NOT_                         10
+     $_ORNOT_                      104
+     $_OR_                         251
+     $_XNOR_                        35
+     $_XOR_                         50
+
+14.26. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller...
+Checking module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller...
+Checking module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave...
+Checking module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface...
+Checking module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank...
+Checking module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111...
+Checking module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000...
+Checking module automotive_soc_top...
+Checking module safety_monitor...
+Found and reported 0 problems.
+
+15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller..
+Finding unused cells or wires in module $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller..
+Finding unused cells or wires in module $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave..
+Finding unused cells or wires in module $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface..
+Finding unused cells or wires in module $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank..
+Finding unused cells or wires in module $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111..
+Finding unused cells or wires in module $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module \automotive_soc_top..
+Finding unused cells or wires in module \safety_monitor..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~5 debug messages>
+
+16. Printing statistics.
+
+=== $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller ===
+
+   Number of wires:                135
+   Number of wire bits:            184
+   Number of public wires:           9
+   Number of public wire bits:      44
+   Number of ports:                  6
+   Number of port bits:             20
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                165
+     $_ANDNOT_                      54
+     $_AND_                          3
+     $_DFFE_PN0P_                   16
+     $_DFF_PN0_                      9
+     $_NAND_                        11
+     $_NOR_                          1
+     $_NOT_                          1
+     $_ORNOT_                       17
+     $_OR_                          24
+     $_XNOR_                        15
+     $_XOR_                         14
+
+=== $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller ===
+
+   Number of wires:                189
+   Number of wire bits:            245
+   Number of public wires:          18
+   Number of public wire bits:      63
+   Number of ports:                 13
+   Number of port bits:             34
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                224
+     $_ANDNOT_                      64
+     $_AND_                         13
+     $_DFFE_PN0P_                   41
+     $_DFFE_PN1P_                    1
+     $_MUX_                          7
+     $_NAND_                        10
+     $_NOR_                         14
+     $_NOT_                          3
+     $_ORNOT_                       13
+     $_OR_                          40
+     $_XNOR_                        12
+     $_XOR_                          6
+
+=== $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave ===
+
+   Number of wires:                 47
+   Number of wire bits:            187
+   Number of public wires:          17
+   Number of public wire bits:     157
+   Number of ports:                 15
+   Number of port bits:            153
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 70
+     $_ANDNOT_                      47
+     $_AND_                          3
+     $_DFF_PN0_                      2
+     $_NAND_                         4
+     $_NOR_                          4
+     $_ORNOT_                        4
+     $_OR_                           6
+
+=== $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface ===
+
+   Number of wires:                 14
+   Number of wire bits:             83
+   Number of public wires:          14
+   Number of public wire bits:      83
+   Number of ports:                 10
+   Number of port bits:             56
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 54
+     $_DFF_PN0_                     54
+
+=== $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank ===
+
+   Number of wires:                404
+   Number of wire bits:            592
+   Number of public wires:          35
+   Number of public wire bits:     223
+   Number of ports:                 35
+   Number of port bits:            223
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                497
+     $_ANDNOT_                     205
+     $_AND_                          1
+     $_DFFE_PN0N_                    8
+     $_DFFE_PN0P_                   59
+     $_DFFE_PN1N_                    1
+     $_DFFE_PN1P_                   19
+     $_NAND_                         8
+     $_NOT_                          1
+     $_ORNOT_                       42
+     $_OR_                         153
+
+=== $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111 ===
+
+   Number of wires:                 35
+   Number of wire bits:             71
+   Number of public wires:           8
+   Number of public wire bits:      38
+   Number of ports:                  7
+   Number of port bits:             31
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 48
+     $_ANDNOT_                      14
+     $_AND_                          7
+     $_DFF_PN0_                     14
+     $_OR_                          13
+
+=== $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000 ===
+
+   Number of wires:                126
+   Number of wire bits:            171
+   Number of public wires:           9
+   Number of public wire bits:      39
+   Number of ports:                  8
+   Number of port bits:             38
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                151
+     $_ANDNOT_                      26
+     $_AND_                          5
+     $_DFFE_PN0P_                    1
+     $_DFF_PN0_                     18
+     $_MUX_                         64
+     $_NAND_                         1
+     $_NOR_                          8
+     $_NOT_                          5
+     $_ORNOT_                        5
+     $_OR_                           3
+     $_XNOR_                         1
+     $_XOR_                         14
+
+=== automotive_soc_top ===
+
+   Number of wires:                 61
+   Number of wire bits:            353
+   Number of public wires:          61
+   Number of public wire bits:     353
+   Number of ports:                 22
+   Number of port bits:            116
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  8
+     $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller      1
+     $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller      1
+     $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave      1
+     $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface      1
+     $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank      1
+     $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111      1
+     $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000      1
+     safety_monitor                  1
+
+=== safety_monitor ===
+
+   Number of wires:                135
+   Number of wire bits:            183
+   Number of public wires:          22
+   Number of public wire bits:      70
+   Number of ports:                 18
+   Number of port bits:             64
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                125
+     $_ANDNOT_                      57
+     $_AND_                          3
+     $_DFF_PN0_                      6
+     $_NAND_                         1
+     $_ORNOT_                       23
+     $_OR_                          12
+     $_XNOR_                         7
+     $_XOR_                         16
+
+=== design hierarchy ===
+
+   automotive_soc_top                1
+     $paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller      1
+     $paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller      1
+     $paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave      1
+     $paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface      1
+     $paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank      1
+     $paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111      1
+     $paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000      1
+     safety_monitor                  1
+
+   Number of wires:               1146
+   Number of wire bits:           2069
+   Number of public wires:         193
+   Number of public wire bits:    1070
+   Number of ports:                134
+   Number of port bits:            735
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1334
+     $_ANDNOT_                     467
+     $_AND_                         35
+     $_DFFE_PN0N_                    8
+     $_DFFE_PN0P_                  117
+     $_DFFE_PN1N_                    1
+     $_DFFE_PN1P_                   20
+     $_DFF_PN0_                    103
+     $_MUX_                         71
+     $_NAND_                        35
+     $_NOR_                         27
+     $_NOT_                         10
+     $_ORNOT_                      104
+     $_OR_                         251
+     $_XNOR_                        35
+     $_XOR_                         50
+
+17. Executing Verilog backend.
+
+17.1. Executing BMUXMAP pass.
+
+17.2. Executing DEMUXMAP pass.
+Dumping module `$paramod$08236d5245110b1005e607efeb58b523a6378b51\pwm_controller'.
+Dumping module `$paramod$10fb9f8dac625608d2d4aa004c63f6008656be4d\spi_controller'.
+Dumping module `$paramod$2a808e5fb2af69f86baa8e858d0c467c8fee463a\apb_slave'.
+Dumping module `$paramod$409510b667eff29d67ed951c087d54a0b152f45e\sensor_interface'.
+Dumping module `$paramod$e995946e0923f184630eb84dbace4509dd5b088a\register_bank'.
+Dumping module `$paramod\interrupt_controller\NUM_IRQS=s32'00000000000000000000000000000111'.
+Dumping module `$paramod\watchdog_timer\WDT_WIDTH=s32'00000000000000000000000000010000'.
+Dumping module `\automotive_soc_top'.
+Dumping module `\safety_monitor'.
+
+End of script. Logfile hash: bcb302276f, CPU: user 0.43s system 0.01s, MEM: 25.08 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 37% 1x abc (0 sec), 15% 29x opt_expr (0 sec), ...

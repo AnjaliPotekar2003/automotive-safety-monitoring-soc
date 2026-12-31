@@ -1,0 +1,11 @@
+VCD info: dumpfile simulation/waveforms/tb_pwm.vcd opened for output.
+[PASS] Reset drives pwm_out low
+[PASS] Duty 0/256 gives 0 high cycles (got 0)
+[PASS] Duty 64/256 (~25%) gives 64 high cycles (got 64)
+[PASS] Duty 128/256 (50%) gives 128 high cycles (got 128)
+[PASS] Duty 192/256 (75%) gives 192 high cycles (got 192)
+[PASS] Disabling PWM forces output low
+=============================================
+tb_pwm SUMMARY: PASS=6 FAIL=0
+=============================================
+verification/tb_pwm.sv:105: $finish called at 10316000 (1ps)

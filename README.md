@@ -1,5 +1,7 @@
 # Automotive Safety Monitoring System-on-Chip (SoC)
 
+[![RTL CI (Simulation, Lint & Synthesis)](https://github.com/AnjaliPotekar2003/automotive-safety-monitoring-soc/actions/workflows/ci.yml/badge.svg)](https://github.com/AnjaliPotekar2003/automotive-safety-monitoring-soc/actions/workflows/ci.yml)
+
 A modular, synthesizable **Verilog-2001** digital RTL subsystem simulating an automotive Electronic Control Unit (ECU) safety supervisor, integrated behind an **AMBA APB3** slave interface with **SystemVerilog** self-checking testbenches, **Yosys** synthesis scripts, **Verilator** lint integration, and **GitHub Actions CI**.
 
 ---
@@ -92,17 +94,19 @@ Transactions execute in two phases on `pclk`:
 
 Full bit-field definitions are in [docs/register_map.md](docs/register_map.md).
 
-## Verification, Synthesis & Physical Design Status
+## Verification, Synthesis & Physical Design Results
 
-| Flow | Tool | Status on Local Windows Host | Details |
+Verified automatically on Ubuntu CI (GitHub Actions run [`52981722219`](https://github.com/AnjaliPotekar2003/automotive-safety-monitoring-soc/actions/runs/52981722219), commit `9c14c16`):
+
+| Flow | Tool & Version | Status | Verified Result |
 |---|---|---|---|
-| Static Port & Structure Audit | Python 3.11 | **PASS** | 9 RTL files + 6 testbenches, 100% port/param match |
-| Simulation (6 testbenches, 17 SoC scenarios) | Icarus Verilog (`-g2012`) | **BLOCKED** | `C:\tools\oss-cad-suite\bin\iverilog.exe` unsigned; blocked by Windows Application Control |
-| RTL Linting | Verilator | **BLOCKED** | Same Windows Application Control block |
-| Synthesis | Yosys | **BLOCKED** | Same Windows Application Control block |
+| Static Port & Structure Audit | Python 3.11.9 | **PASS** | 9 RTL files + 6 testbenches, 100% port/param match |
+| Simulation (6 testbenches, 17 SoC scenarios) | Icarus Verilog `12.0` (`-g2012`) | **PASS** | **75 / 75 checks PASS, 0 FAIL** (`simulation/logs/`) |
+| RTL Linting | Verilator `5.032` (`-Wall`) | **PASS** | **0 warnings, 0 errors** (`synthesis/reports/verilator_lint.txt`) |
+| Synthesis | Yosys `0.52` | **PASS** | **1,334 cells** (249 FFs, 1,085 comb), **0 problems** (`synthesis/netlist/automotive_soc_netlist.v`) |
 | Physical Design | OpenROAD + PDK | **BLOCKED** | OpenROAD and standard-cell PDK not installed ([details](docs/physical_design_limitations.md)) |
 
-> Full results and environment details are documented in [docs/environment_report.md](docs/environment_report.md), [docs/verification_report.md](docs/verification_report.md), [docs/synthesis_report.md](docs/synthesis_report.md), and [PROJECT_COMPLETION_REPORT.md](PROJECT_COMPLETION_REPORT.md).
+> Full results are documented in [docs/verification_report.md](docs/verification_report.md), [docs/synthesis_report.md](docs/synthesis_report.md), [docs/environment_report.md](docs/environment_report.md), and [PROJECT_COMPLETION_REPORT.md](PROJECT_COMPLETION_REPORT.md). Local Windows execution of unsigned OSS CAD Suite binaries remains blocked by Windows Application Control; all committed reports come from the real Ubuntu CI run.
 
 ## Software Requirements & Installation
 

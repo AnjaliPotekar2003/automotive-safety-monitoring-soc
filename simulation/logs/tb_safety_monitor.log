@@ -1,0 +1,14 @@
+VCD info: dumpfile simulation/waveforms/tb_safety_monitor.vcd opened for output.
+[PASS] Reset clears all warnings and faults
+[PASS] Normal operating conditions produce no warnings
+[PASS] Exact threshold boundary does not trigger warnings
+[PASS] Overtemperature detected (> threshold)
+[PASS] Low battery detected (< threshold)
+[PASS] Overspeed detected (> threshold)
+[PASS] Sensor faults [2] and [0] captured
+[PASS] Global soc_en=0 suppresses all warnings and faults
+[PASS] Channel disable suppresses overtemp only
+=============================================
+tb_safety_monitor SUMMARY: PASS=9 FAIL=0
+=============================================
+verification/tb_safety_monitor.sv:153: $finish called at 106000 (1ps)
